@@ -131,7 +131,7 @@ The tasks.md should be immediately executable - each task must be specific enoug
    |----|---------|------|----------------|
    | AC-1 | ... | (1) ... | ... |
    ```
-   複合 Then 節（「A かつ B」「A され、B が表示される」等）は個別の帰結に分解し、各帰結にアサーション対象を対応付ける。単一帰結でもテーブル出力は必須。**⚠️ アサーション対象の品質基準**: アサーション対象は**ユーザーが観測可能な状態変化**（表示内容の変化・URL の変化・データの差異）で記述すること。帰結に「〜できる」「〜を閲覧できる」「〜に遷移する」等のユーザー行為が含まれる場合、アサーション対象が「コールバック呼び出し」「関数の引数」等の内部メカニズムで止まっていたら不十分——その先の画面上の結果をアサーション対象にする。内部メカニズムの検証は unit テストの責務であり、帰結テーブルのアサーション対象の代替にはならない。全帰結がテストに含まれていることを確認してからコードを書く。テストコード作成後、テスト実行前に Then 節分解テーブルの各帰結に対応するアサーションがテストコードに存在するか照合すること。未カバーの帰結がある場合はテストを追記してから実行する。**当該 US のテストのみ作成する。** シェル実行して FAIL を確認（失敗理由は未実装のみ許可）。単体・統合: `tests/unit/domains/<domain>/us<N>/`・`tests/integration/domains/<domain>/us<N>/` に作成。Red: `pnpm test:unit:only tests/unit/domains/対象/us<N>/ 2>&1`・`pnpm test:integration:only tests/integration/domains/対象/us<N>/ 2>&1`（`--bail` 禁止。全テストの失敗を確認すること）。E2E: `tests/e2e/<domain>-us<N>.spec.ts`（例: `catalog-browse-us1.spec.ts`）に作成。ファイル指定で実行（Red: `pnpm test:e2e:red tests/e2e/<domain>-us<N>.spec.ts 2>&1`、Green: `pnpm test:e2e:green tests/e2e/<domain>-us<N>.spec.ts 2>&1`）。**E2E 記述パターン**: `page.goto` 直後に `await page.waitForLoadState('networkidle')`、直後の DOM アサーションは `{ timeout: 0 }` で即判定。click 後 URL 遷移・action 後 DOM 変化は `{ timeout: 5000 }`。React 中間遷移状態は `waitForLoadState` 不使用・`{ timeout: 5000 }`。サンプル（`src/samples/tests/e2e/`）を参照。**バレルコンポーネント使用時はソースを Read して DOM・testid を確認してからテストを書くこと（想定禁止）。** **⚠️ E2E ナビリンク検証（必須）**: 新規トップレベルページを持つドメインの E2E テストには、ヘッダーナビゲーションに当該ページへのリンクが存在することを検証するアサーションを必ず含めること。
+   複合 Then 節（「A かつ B」「A され、B が表示される」等）は個別の帰結に分解し、各帰結にアサーション対象を対応付ける。単一帰結でもテーブル出力は必須。**⚠️ アサーション対象の品質基準**: アサーション対象は**ユーザーが観測可能な状態変化**（表示内容の変化・URL の変化・データの差異）で記述すること。帰結に「〜できる」「〜を閲覧できる」「〜に遷移する」等のユーザー行為が含まれる場合、アサーション対象が「コールバック呼び出し」「関数の引数」等の内部メカニズムで止まっていたら不十分——その先の画面上の結果をアサーション対象にする。内部メカニズムの検証は unit テストの責務であり、帰結テーブルのアサーション対象の代替にはならない。全帰結がテストに含まれていることを確認してからコードを書く。テストコード作成後、テスト実行前に Then 節分解テーブルの各帰結に対応するアサーションがテストコードに存在するか照合すること。未カバーの帰結がある場合はテストを追記してから実行する。**当該 US のテストのみ作成する。** シェル実行して FAIL を確認（失敗理由は未実装のみ許可）。単体・統合: `tests/unit/domains/<domain>/us<N>/`・`tests/integration/domains/<domain>/us<N>/` に作成。Red: `pnpm test:unit:only tests/unit/domains/対象/us<N>/`・`pnpm test:integration:only tests/integration/domains/対象/us<N>/`（`--bail` 禁止。全テストの失敗を確認すること）。E2E: `tests/e2e/<domain>-us<N>.spec.ts`（例: `catalog-browse-us1.spec.ts`）に作成。ファイル指定で実行（Red: `pnpm test:e2e:red tests/e2e/<domain>-us<N>.spec.ts`、Green: `pnpm test:e2e:green tests/e2e/<domain>-us<N>.spec.ts`）。**E2E 記述パターン**: `page.goto` 直後に `await page.waitForLoadState('networkidle')`、直後の DOM アサーションは `{ timeout: 0 }` で即判定。click 後 URL 遷移・action 後 DOM 変化は `{ timeout: 5000 }`。React 中間遷移状態は `waitForLoadState` 不使用・`{ timeout: 5000 }`。サンプル（`src/samples/tests/e2e/`）を参照。**バレルコンポーネント使用時はソースを Read して DOM・testid を確認してからテストを書くこと（想定禁止）。** **⚠️ E2E ナビリンク検証（必須）**: 新規トップレベルページを持つドメインの E2E テストには、ヘッダーナビゲーションに当該ページへのリンクが存在することを検証するアサーションを必ず含めること。
 2. **Green（最小実装）**: テストを実装に合わせて緩めることは禁止。仕様・AC に照らしてテスト自体が誤っている場合は修正する。実装コードで全テスト（単体・統合・E2E）を PASS させる。シェル実行して PASS を確認。E2E はファイル指定で実行
 3. **Refactor（改善）**: 当該ストーリーで変更したコードのみリファクタリング → 全テスト（単体・統合・E2E）をシェル実行して PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/<domain>-us<N>.spec.ts`。全件テスト実行は Final Phase のみ
 
@@ -164,13 +164,13 @@ Each user story phase MUST have sub-sections: `### Red`, `### Green`, `### Refac
 
 タスク記述は **AC/FR 番号参照 + ファイルパス + テスト実行コマンド** のみ。テストケースの詳細説明や実装ステップの列挙は省略する（implement フェーズが spec.md/contracts/サンプルから導出する）。
 
-**例（Red 単体）**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts を作成 (AC-5, FR-004)。テスト対象: createOrder。pnpm test:unit:only tests/unit/domains/orders/us1/ 2>&1 で FAIL 確認`
+**例（Red 単体）**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts を作成 (AC-5, FR-004)。テスト対象: createOrder。pnpm test:unit:only tests/unit/domains/orders/us1/ で FAIL 確認`
 
-**例（Red E2E）**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-5)。pnpm test:e2e:red tests/e2e/orders-us1.spec.ts 2>&1 を実行し FAIL 確認`
+**例（Red E2E）**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-5)。pnpm test:e2e:red tests/e2e/orders-us1.spec.ts を実行し FAIL 確認`
 
-**例（Green）**: `- [ ] T012 [US1] src/domains/orders/api/index.ts の createOrder を実装。サンプル参照。pnpm test:unit ... 2>&1 で PASS 確認`
+**例（Green）**: `- [ ] T012 [US1] src/domains/orders/api/index.ts の createOrder を実装。サンプル参照。pnpm test:unit ... で PASS 確認`
 
-**E2E タスク実行方法（タスク記述に必ず含めること）**: E2E タスク（Red-2 / Green / Final Phase）の記述には `pnpm test:e2e:red <path>` または `pnpm test:e2e:green <path>` を使用すること（サーバー起動・プロセス掃除は自動）。1回のみ・再実行禁止。**禁止: `| tail`・`| head`・`| grep` 等のパイプ、`nohup`、`&`**
+**E2E タスク実行方法（タスク記述に必ず含めること）**: E2E タスク（Red-2 / Green / Final Phase）の記述には `pnpm test:e2e:red <path>` または `pnpm test:e2e:green <path>` を Bash ツールの `run_in_background: true` で実行し完了通知を待つこと（サーバー起動・プロセス掃除は自動）。1回のみ・再実行禁止。**禁止: `| tail`・`| head`・`| grep` 等のパイプ、`nohup`、`&`**
 ### Checklist Format (REQUIRED)
 
 Every task MUST strictly follow this format:

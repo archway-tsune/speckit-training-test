@@ -88,13 +88,13 @@ Every task MUST strictly follow this format:
 
 Task descriptions: **AC/FR number references + file path + test execution command** only. Omit detailed test case descriptions and implementation step listings (the implement phase derives these from spec.md/contracts/samples).
 
-**Example (Red unit)**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts (AC-5, FR-004). Test target: createOrder. pnpm test:unit:only tests/unit/domains/orders/us1/ 2>&1 to confirm FAIL`
+**Example (Red unit)**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts (AC-5, FR-004). Test target: createOrder. pnpm test:unit:only tests/unit/domains/orders/us1/ to confirm FAIL`
 
-**Example (Red E2E)**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts (AC-5). pnpm test:e2e:red tests/e2e/orders-us1.spec.ts 2>&1 to confirm FAIL`
+**Example (Red E2E)**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts (AC-5). pnpm test:e2e:red tests/e2e/orders-us1.spec.ts to confirm FAIL`
 
-**Example (Green)**: `- [ ] T012 [US1] src/domains/orders/api/index.ts createOrder implementation. Reference samples. pnpm test:unit ... 2>&1 to confirm PASS`
+**Example (Green)**: `- [ ] T012 [US1] src/domains/orders/api/index.ts createOrder implementation. Reference samples. pnpm test:unit ... to confirm PASS`
 
-**E2E task execution method** (MUST be embedded in E2E task descriptions — Red-2 / Green / Final Phase): Use `pnpm test:e2e:red <path>` or `pnpm test:e2e:green <path>` (server startup and process cleanup are automatic). No `| tail` pipe, no `nohup`, no `&`. Execute once only, no re-runs.
+**E2E task execution method** (MUST be embedded in E2E task descriptions — Red-2 / Green / Final Phase): Use `pnpm test:e2e:red <path>` or `pnpm test:e2e:green <path>` with Bash tool's `run_in_background: true` and wait for completion notification (server startup and process cleanup are automatic). No `| tail` pipe, no `nohup`, no `&`. Execute once only, no re-runs.
 ---
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -161,16 +161,16 @@ Scaffolding tasks MUST follow this structure:
 > Prohibited: bare toThrow(), conditional assertions (if->expect), it.todo/skip, test name containing "not implemented"
 
 - [ ] TXXX [US1] Decompose AC Then clauses: output consequence table (AC / Then clause / Consequence / Assertion target) for all ACs of US1. Must complete before writing tests
-- [ ] T012 [P] [US1] Unit tests in tests/unit/domains/<domain>/us1/ (AC-N, FR-NNN). pnpm test:unit:only tests/unit/domains/<domain>/us1/ 2>&1 to confirm FAIL
-- [ ] T013 [P] [US1] Integration tests in tests/integration/domains/<domain>/us1/ (AC-N). pnpm test:integration:only tests/integration/domains/<domain>/us1/ 2>&1 to confirm FAIL
-- [ ] T014 [US1] E2E tests in tests/e2e/<domain>-us1.spec.ts (AC-N). pnpm test:e2e:red tests/e2e/<domain>-us1.spec.ts 2>&1 to confirm FAIL
+- [ ] T012 [P] [US1] Unit tests in tests/unit/domains/<domain>/us1/ (AC-N, FR-NNN). pnpm test:unit:only tests/unit/domains/<domain>/us1/ to confirm FAIL
+- [ ] T013 [P] [US1] Integration tests in tests/integration/domains/<domain>/us1/ (AC-N). pnpm test:integration:only tests/integration/domains/<domain>/us1/ to confirm FAIL
+- [ ] T014 [US1] E2E tests in tests/e2e/<domain>-us1.spec.ts (AC-N). pnpm test:e2e:red tests/e2e/<domain>-us1.spec.ts to confirm FAIL
 - [ ] TXXX [US1] Verify consequence coverage: cross-check AC Then decomposition table against test assertions. Add missing assertions before test execution
 - [ ] TXXX [US1] Run `pnpm red:lint tests/unit/domains/<domain>/us1/ tests/integration/domains/<domain>/us1/ tests/e2e/<domain>-us1.spec.ts` and confirm exit 0
 
 ### Green
 
-- [ ] T015 [US1] Implement domain logic in src/domains/. pnpm test:unit:only ... 2>&1 to confirm PASS
-- [ ] T016 [US1] Implement API/UI. pnpm test:e2e:green tests/e2e/<domain>-us1.spec.ts 2>&1 to confirm PASS
+- [ ] T015 [US1] Implement domain logic in src/domains/. pnpm test:unit:only ... to confirm PASS
+- [ ] T016 [US1] Implement API/UI. pnpm test:e2e:green tests/e2e/<domain>-us1.spec.ts to confirm PASS
 - [ ] TXXX [US1] Run `pnpm green:lint src/domains/ tests/unit/domains/<domain>/us1/ tests/integration/domains/<domain>/us1/ tests/e2e/<domain>-us1.spec.ts` and confirm exit 0
 
 ### Refactor
