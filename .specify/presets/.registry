@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "ec-site-arch": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:f2c9d90cbe71e2886dc08d15b77371ba3d4cc4ba481bfc04ca3534d452cae7e8",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.implement",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.specify",
+          "speckit.constitution"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-03-20T20:18:22.362435+00:00"
+    }
+  }
+}

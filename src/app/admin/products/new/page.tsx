@@ -1,0 +1,11 @@
+/** useFormSubmit パターン。フォーム送信で新規商品を登録する。現在はドメイン未実装スタブ。 */
+export default function NewProductPage() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="text-center">
+        <h1 className="text-2xl font-bold text-base-900">商品登録</h1>
+        <p className="mt-4 text-base-900/60">ドメイン未実装</p>
+      </div>
+    </div>
+  );
+}

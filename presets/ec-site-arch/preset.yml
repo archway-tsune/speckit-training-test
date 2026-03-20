@@ -1,0 +1,63 @@
+schema_version: "1.0"
+
+preset:
+  id: "ec-site-arch"
+  name: "EC Site Architecture"
+  version: "1.0.0"
+  description: "speckit customizations for EC site architecture: TDD workflow, gate principles, architecture protection, and test quality rules"
+  author: "archway-bootcamp"
+  repository: "https://github.com/archway-bootcamp/ec-site-arch"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.2.1"
+
+provides:
+  templates:
+    # Commands (5 files - custom only)
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/speckit.implement.md"
+      description: "Implementation command with TDD phases, gate principles, and architecture protection"
+      replaces: "speckit.implement"
+    - type: "command"
+      name: "speckit.plan"
+      file: "commands/speckit.plan.md"
+      description: "Planning command with Constitution check and Phase 0/1"
+      replaces: "speckit.plan"
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/speckit.tasks.md"
+      description: "Task generation command with TDD phase structure and completion gates"
+      replaces: "speckit.tasks"
+    - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "Specification command with Japanese output and quality validation"
+      replaces: "speckit.specify"
+    - type: "command"
+      name: "speckit.constitution"
+      file: "commands/speckit.constitution.md"
+      description: "Project constitution creation and update command"
+      replaces: "speckit.constitution"
+    # Templates (3 files - diff only)
+    - type: "template"
+      name: "tasks-template"
+      file: "templates/tasks-template.md"
+      description: "Task template with TDD phase structure, completion gates, and scaffolding"
+      replaces: "tasks-template"
+    - type: "template"
+      name: "plan-template"
+      file: "templates/plan-template.md"
+      description: "Plan template with Constitution check and Phase 2b"
+      replaces: "plan-template"
+    - type: "template"
+      name: "constitution-template"
+      file: "templates/constitution-template.md"
+      description: "Constitution template with Technology Stack section"
+      replaces: "constitution-template"
+
+tags:
+  - "ec-site"
+  - "tdd"
+  - "architecture"
