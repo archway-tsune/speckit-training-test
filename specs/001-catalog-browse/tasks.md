@@ -19,8 +19,8 @@
 
 **目的**: プロジェクト初期化と依存関係の準備
 
-- [ ] T001 `pnpm install` で依存関係をインストール
-- [ ] T002 `pnpm exec playwright install --with-deps chromium` で E2E テスト用ブラウザをインストール
+- [X] T001 `pnpm install` で依存関係をインストール
+- [X] T002 `pnpm exec playwright install --with-deps chromium` で E2E テスト用ブラウザをインストール
 
 ---
 
@@ -30,8 +30,8 @@
 
 **⚠️ CRITICAL**: このフェーズが完了するまでユーザーストーリーの作業は開始できない
 
-- [ ] T003 src/contracts/catalog.ts を変更: ProductSchema に `stock: z.number().int().min(0)` 追加、GetProductsInputSchema に `keyword: z.string().optional()` 追加、limit デフォルト値を 20→12 に変更、ProductRepository の findAll params に `keyword?: string` 追加、count に `keyword?: string` パラメータ追加（R1, R2, R3, R4）
-- [ ] T004 src/infrastructure/repositories/product.ts を変更: PRODUCTS を 15 件以上に拡充（Lorem Picsum 画像 URL、stock フィールド追加、在庫切れ商品 2 件、画像未設定商品 1 件、draft 商品 1 件含む）、findAll に keyword 部分一致検索対応、count に keyword 対応（R5, R3）
+- [X] T003 src/contracts/catalog.ts を変更: ProductSchema に `stock: z.number().int().min(0)` 追加、GetProductsInputSchema に `keyword: z.string().optional()` 追加、limit デフォルト値を 20→12 に変更、ProductRepository の findAll params に `keyword?: string` 追加、count に `keyword?: string` パラメータ追加（R1, R2, R3, R4）
+- [X] T004 src/infrastructure/repositories/product.ts を変更: PRODUCTS を 15 件以上に拡充（Lorem Picsum 画像 URL、stock フィールド追加、在庫切れ商品 2 件、画像未設定商品 1 件、draft 商品 1 件含む）、findAll に keyword 部分一致検索対応、count に keyword 対応（R5, R3）
 
 **チェックポイント**: 契約・インフラ基盤完了 — ユーザーストーリー実装を開始可能
 
@@ -41,12 +41,12 @@
 
 **目的**: plan.md のプロジェクト構造に基づき、全ユーザーストーリー分のスタブを一括生成する。Red テスト作成の前提条件。
 
-- [ ] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。該当コンポーネントソース（ProductCard, ImagePlaceholder, Pagination, BackButton, SearchBar, StatusBadge, Button, DataView, Empty, useFetch, formatPrice）を Read。`src/app/(samples)/sample/api/catalog/products/route.ts` を Read。サンプルドメイン UI `src/samples/domains/catalog/ui/ProductList.tsx`, `src/samples/domains/catalog/ui/ProductDetail.tsx` を Read
-- [ ] T006 src/app/api/catalog/products/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）。keyword クエリパラメータ対応、limit デフォルト 12。サンプル Route を参照（R9）
-- [ ] T007 src/domains/catalog/api/index.ts のスタブを更新: 先頭に `// @see barrel:` コメント付与（実行時に Read 結果から生成）。全関数は `throw new NotImplementedError()`（JSX 返却禁止）
-- [ ] T008 src/domains/catalog/ui/index.tsx のスタブを更新: 先頭に `// @see barrel:` コメント付与（実行時に Read 結果から生成）。ProductList, ProductDetail ともに `throw new NotImplementedError()`（JSX 返却禁止）
-- [ ] T009 src/app/(buyer)/nav.ts に `{ href: '/catalog', label: '商品一覧' }` エントリを追加（R10）
-- [ ] T010 `pnpm scaffold:lint` を実行し exit 0 を確認
+- [X] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。該当コンポーネントソース（ProductCard, ImagePlaceholder, Pagination, BackButton, SearchBar, StatusBadge, Button, DataView, Empty, useFetch, formatPrice）を Read。`src/app/(samples)/sample/api/catalog/products/route.ts` を Read。サンプルドメイン UI `src/samples/domains/catalog/ui/ProductList.tsx`, `src/samples/domains/catalog/ui/ProductDetail.tsx` を Read
+- [X] T006 src/app/api/catalog/products/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）。keyword クエリパラメータ対応、limit デフォルト 12。サンプル Route を参照（R9）
+- [X] T007 src/domains/catalog/api/index.ts のスタブを更新: 先頭に `// @see barrel:` コメント付与（実行時に Read 結果から生成）。全関数は `throw new NotImplementedError()`（JSX 返却禁止）
+- [X] T008 src/domains/catalog/ui/index.tsx のスタブを更新: 先頭に `// @see barrel:` コメント付与（実行時に Read 結果から生成）。ProductList, ProductDetail ともに `throw new NotImplementedError()`（JSX 返却禁止）
+- [X] T009 src/app/(buyer)/nav.ts に `{ href: '/catalog', label: '商品一覧' }` エントリを追加（R10）
+- [X] T010 `pnpm scaffold:lint` を実行し exit 0 を確認
 
 **チェックポイント**: スキャフォールディング完了 — Red テスト作成を開始可能
 
@@ -62,25 +62,25 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T011 [US1] AC-1〜AC-6 の Then 節を分解し帰結テーブル（AC番号・Then節・帰結・アサーション対象の4列）を出力
-- [ ] T012 [P] [US1] tests/unit/domains/catalog/us1/usecase.test.ts を作成 (AC-1,2,3,5,6, FR-002,FR-015)。テスト対象: getProducts。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で FAIL 確認
-- [ ] T013 [P] [US1] tests/unit/domains/catalog/us1/ui.test.tsx を作成 (AC-1,2,3,4,5, FR-001,FR-003,FR-004,FR-005)。テスト対象: ProductList。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で FAIL 確認
-- [ ] T014 [P] [US1] tests/integration/domains/catalog/us1/api.test.ts を作成 (AC-1,2,3,6, FR-002,FR-015)。テスト対象: GET /api/catalog/products。`pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` で FAIL 確認
-- [ ] T015 [US1] tests/e2e/catalog-us1.spec.ts を作成 (AC-1,2,3,4,5,6)。ヘッダーナビに「商品一覧」リンク存在を検証。`pnpm test:e2e:red tests/e2e/catalog-us1.spec.ts 2>&1` で FAIL 確認
-- [ ] T016 [US1] 帰結カバレッジ照合: T011 のテーブルの各帰結に対応する expect() が T012〜T015 のテストコードに存在するか照合。未カバーがあればテスト追記
-- [ ] T017 [US1] `pnpm red:lint tests/unit/domains/catalog/us1/ tests/integration/domains/catalog/us1/ tests/e2e/catalog-us1.spec.ts` exit 0 を確認
+- [X] T011 [US1] AC-1〜AC-6 の Then 節を分解し帰結テーブル（AC番号・Then節・帰結・アサーション対象の4列）を出力
+- [X] T012 [P] [US1] tests/unit/domains/catalog/us1/usecase.test.ts を作成 (AC-1,2,3,5,6, FR-002,FR-015)。テスト対象: getProducts。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で FAIL 確認
+- [X] T013 [P] [US1] tests/unit/domains/catalog/us1/ui.test.tsx を作成 (AC-1,2,3,4,5, FR-001,FR-003,FR-004,FR-005)。テスト対象: ProductList。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で FAIL 確認
+- [X] T014 [P] [US1] tests/integration/domains/catalog/us1/api.test.ts を作成 (AC-1,2,3,6, FR-002,FR-015)。テスト対象: GET /api/catalog/products。`pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` で FAIL 確認
+- [X] T015 [US1] tests/e2e/catalog-us1.spec.ts を作成 (AC-1,2,3,4,5,6)。ヘッダーナビに「商品一覧」リンク存在を検証。`pnpm test:e2e:red tests/e2e/catalog-us1.spec.ts 2>&1` で FAIL 確認
+- [X] T016 [US1] 帰結カバレッジ照合: T011 のテーブルの各帰結に対応する expect() が T012〜T015 のテストコードに存在するか照合。未カバーがあればテスト追記
+- [X] T017 [US1] `pnpm red:lint tests/unit/domains/catalog/us1/ tests/integration/domains/catalog/us1/ tests/e2e/catalog-us1.spec.ts` exit 0 を確認
 
 ### Green
 
-- [ ] T018 [US1] src/domains/catalog/api/index.ts の getProducts を実装。サンプル参照。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で PASS 確認
-- [ ] T019 [US1] src/domains/catalog/ui/index.tsx の ProductList を実装（SearchBar+ProductCard+Pagination+StatusBadge+DataView+useFetch+formatPrice 使用）。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で PASS 確認
-- [ ] T020 [US1] `pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` で PASS 確認
-- [ ] T021 [US1] `pnpm test:e2e:green tests/e2e/catalog-us1.spec.ts 2>&1` で PASS 確認
-- [ ] T022 [US1] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us1/ tests/integration/domains/catalog/us1/ tests/e2e/catalog-us1.spec.ts` exit 0 を確認
+- [X] T018 [US1] src/domains/catalog/api/index.ts の getProducts を実装。サンプル参照。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で PASS 確認
+- [X] T019 [US1] src/domains/catalog/ui/index.tsx の ProductList を実装（SearchBar+ProductCard+Pagination+StatusBadge+DataView+useFetch+formatPrice 使用）。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` で PASS 確認
+- [X] T020 [US1] `pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` で PASS 確認
+- [X] T021 [US1] `pnpm test:e2e:green tests/e2e/catalog-us1.spec.ts 2>&1` で PASS 確認
+- [X] T022 [US1] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us1/ tests/integration/domains/catalog/us1/ tests/e2e/catalog-us1.spec.ts` exit 0 を確認
 
 ### Refactor
 
-- [ ] T023 [US1] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us1.spec.ts 2>&1` で PASS 確認
+- [X] T023 [US1] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us1/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us1/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us1.spec.ts 2>&1` で PASS 確認
 
 **チェックポイント**: US1 完了 — 商品一覧が独立して動作・テスト可能
 
@@ -96,25 +96,25 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T024 [US2] AC-1〜AC-5 の Then 節を分解し帰結テーブルを出力
-- [ ] T025 [P] [US2] tests/unit/domains/catalog/us2/usecase.test.ts を作成 (AC-1,5, FR-006,FR-015)。テスト対象: getProductById。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で FAIL 確認
-- [ ] T026 [P] [US2] tests/unit/domains/catalog/us2/ui.test.tsx を作成 (AC-1,2,3,4, FR-007,FR-008,FR-009,FR-010,FR-011)。テスト対象: ProductDetail。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で FAIL 確認
-- [ ] T027 [P] [US2] tests/integration/domains/catalog/us2/api.test.ts を作成 (AC-1,5, FR-006)。テスト対象: GET /api/catalog/products/:id。`pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` で FAIL 確認
-- [ ] T028 [US2] tests/e2e/catalog-us2.spec.ts を作成 (AC-1,2,3,4,5)。`pnpm test:e2e:red tests/e2e/catalog-us2.spec.ts 2>&1` で FAIL 確認
-- [ ] T029 [US2] 帰結カバレッジ照合: T024 のテーブルの各帰結に対応する expect() が T025〜T028 のテストコードに存在するか照合。未カバーがあればテスト追記
-- [ ] T030 [US2] `pnpm red:lint tests/unit/domains/catalog/us2/ tests/integration/domains/catalog/us2/ tests/e2e/catalog-us2.spec.ts` exit 0 を確認
+- [X] T024 [US2] AC-1〜AC-5 の Then 節を分解し帰結テーブルを出力
+- [X] T025 [P] [US2] tests/unit/domains/catalog/us2/usecase.test.ts を作成 (AC-1,5, FR-006,FR-015)。テスト対象: getProductById。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で FAIL 確認
+- [X] T026 [P] [US2] tests/unit/domains/catalog/us2/ui.test.tsx を作成 (AC-1,2,3,4, FR-007,FR-008,FR-009,FR-010,FR-011)。テスト対象: ProductDetail。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で FAIL 確認
+- [X] T027 [P] [US2] tests/integration/domains/catalog/us2/api.test.ts を作成 (AC-1,5, FR-006)。テスト対象: GET /api/catalog/products/:id。`pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` で FAIL 確認
+- [X] T028 [US2] tests/e2e/catalog-us2.spec.ts を作成 (AC-1,2,3,4,5)。`pnpm test:e2e:red tests/e2e/catalog-us2.spec.ts 2>&1` で FAIL 確認
+- [X] T029 [US2] 帰結カバレッジ照合: T024 のテーブルの各帰結に対応する expect() が T025〜T028 のテストコードに存在するか照合。未カバーがあればテスト追記
+- [X] T030 [US2] `pnpm red:lint tests/unit/domains/catalog/us2/ tests/integration/domains/catalog/us2/ tests/e2e/catalog-us2.spec.ts` exit 0 を確認
 
 ### Green
 
-- [ ] T031 [US2] src/domains/catalog/api/index.ts の getProductById を実装。サンプル参照。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で PASS 確認
-- [ ] T032 [US2] src/domains/catalog/ui/index.tsx の ProductDetail を実装（ImagePlaceholder+BackButton+Button+formatPrice 使用、カート追加は POST /api/cart/items へリクエスト送信）。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で PASS 確認
-- [ ] T033 [US2] `pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` で PASS 確認
-- [ ] T034 [US2] `pnpm test:e2e:green tests/e2e/catalog-us2.spec.ts 2>&1` で PASS 確認
-- [ ] T035 [US2] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us2/ tests/integration/domains/catalog/us2/ tests/e2e/catalog-us2.spec.ts` exit 0 を確認
+- [X] T031 [US2] src/domains/catalog/api/index.ts の getProductById を実装。サンプル参照。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で PASS 確認
+- [X] T032 [US2] src/domains/catalog/ui/index.tsx の ProductDetail を実装（ImagePlaceholder+BackButton+Button+formatPrice 使用、カート追加は POST /api/cart/items へリクエスト送信）。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` で PASS 確認
+- [X] T033 [US2] `pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` で PASS 確認
+- [X] T034 [US2] `pnpm test:e2e:green tests/e2e/catalog-us2.spec.ts 2>&1` で PASS 確認
+- [X] T035 [US2] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us2/ tests/integration/domains/catalog/us2/ tests/e2e/catalog-us2.spec.ts` exit 0 を確認
 
 ### Refactor
 
-- [ ] T036 [US2] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us2.spec.ts 2>&1` で PASS 確認
+- [X] T036 [US2] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us2/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us2/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us2.spec.ts 2>&1` で PASS 確認
 
 **チェックポイント**: US1 + US2 が独立して動作・テスト可能
 
@@ -130,23 +130,23 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T037 [US3] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
-- [ ] T038 [P] [US3] tests/unit/domains/catalog/us3/usecase.test.ts を作成 (AC-1,2,4, FR-012)。テスト対象: getProducts（keyword 指定時）。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` で FAIL 確認
-- [ ] T039 [P] [US3] tests/integration/domains/catalog/us3/api.test.ts を作成 (AC-1,2,4, FR-012)。テスト対象: GET /api/catalog/products?keyword=xxx。`pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` で FAIL 確認
-- [ ] T040 [US3] tests/e2e/catalog-us3.spec.ts を作成 (AC-1,2,3,4)。`pnpm test:e2e:red tests/e2e/catalog-us3.spec.ts 2>&1` で FAIL 確認
-- [ ] T041 [US3] 帰結カバレッジ照合: T037 のテーブルの各帰結に対応する expect() が T038〜T040 のテストコードに存在するか照合。未カバーがあればテスト追記
-- [ ] T042 [US3] `pnpm red:lint tests/unit/domains/catalog/us3/ tests/integration/domains/catalog/us3/ tests/e2e/catalog-us3.spec.ts` exit 0 を確認
+- [X] T037 [US3] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
+- [X] T038 [P] [US3] tests/unit/domains/catalog/us3/usecase.test.ts を作成 (AC-1,2,4, FR-012)。テスト対象: getProducts（keyword 指定時）。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` で FAIL 確認
+- [X] T039 [P] [US3] tests/integration/domains/catalog/us3/api.test.ts を作成 (AC-1,2,4, FR-012)。テスト対象: GET /api/catalog/products?keyword=xxx。`pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` で FAIL 確認
+- [X] T040 [US3] tests/e2e/catalog-us3.spec.ts を作成 (AC-1,2,3,4)。`pnpm test:e2e:red tests/e2e/catalog-us3.spec.ts 2>&1` で FAIL 確認
+- [X] T041 [US3] 帰結カバレッジ照合: T037 のテーブルの各帰結に対応する expect() が T038〜T040 のテストコードに存在するか照合。未カバーがあればテスト追記
+- [X] T042 [US3] `pnpm red:lint tests/unit/domains/catalog/us3/ tests/integration/domains/catalog/us3/ tests/e2e/catalog-us3.spec.ts` exit 0 を確認
 
 ### Green
 
-- [ ] T043 [US3] getProducts の keyword 検索ロジックが US1 で実装済みであることを確認（追加実装が必要な場合のみ対応）。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` で PASS 確認
-- [ ] T044 [US3] ProductList の SearchBar 連携が US1 で実装済みであることを確認（追加実装が必要な場合のみ対応）。`pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` で PASS 確認
-- [ ] T045 [US3] `pnpm test:e2e:green tests/e2e/catalog-us3.spec.ts 2>&1` で PASS 確認
-- [ ] T046 [US3] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us3/ tests/integration/domains/catalog/us3/ tests/e2e/catalog-us3.spec.ts` exit 0 を確認
+- [X] T043 [US3] getProducts の keyword 検索ロジックが US1 で実装済みであることを確認（追加実装が必要な場合のみ対応）。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` で PASS 確認
+- [X] T044 [US3] ProductList の SearchBar 連携が US1 で実装済みであることを確認（追加実装が必要な場合のみ対応）。`pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` で PASS 確認
+- [X] T045 [US3] `pnpm test:e2e:green tests/e2e/catalog-us3.spec.ts 2>&1` で PASS 確認
+- [X] T046 [US3] `pnpm green:lint src/domains/ tests/unit/domains/catalog/us3/ tests/integration/domains/catalog/us3/ tests/e2e/catalog-us3.spec.ts` exit 0 を確認
 
 ### Refactor
 
-- [ ] T047 [US3] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us3.spec.ts 2>&1` で PASS 確認
+- [X] T047 [US3] 当該ストーリーで変更したコードのみリファクタリング。`pnpm test:unit:only tests/unit/domains/catalog/us3/ 2>&1` && `pnpm test:integration:only tests/integration/domains/catalog/us3/ 2>&1` && `pnpm test:e2e:green tests/e2e/catalog-us3.spec.ts 2>&1` で PASS 確認
 
 **チェックポイント**: 全ユーザーストーリーが独立して動作・テスト可能
 
@@ -156,12 +156,12 @@
 
 **目的**: 全件リグレッション確認
 
-- [ ] T048 `pnpm typecheck` で型チェック PASS 確認
-- [ ] T049 `pnpm lint` で ESLint エラー 0 件確認
-- [ ] T050 `pnpm test:unit --coverage` でカバレッジ 80% 以上確認
-- [ ] T051 `pnpm test:integration` で全統合テスト PASS 確認
-- [ ] T052 `pnpm test:e2e:full` で全 E2E テスト PASS 確認
-- [ ] T053 specs/001-catalog-browse/quickstart.md の手順に従い手動動作確認
+- [X] T048 `pnpm typecheck` で型チェック PASS 確認
+- [X] T049 `pnpm lint` で ESLint エラー 0 件確認
+- [X] T050 `pnpm test:unit --coverage` でカバレッジ 80% 以上確認
+- [X] T051 `pnpm test:integration` で全統合テスト PASS 確認
+- [X] T052 `pnpm test:e2e:full` で全 E2E テスト PASS 確認
+- [X] T053 specs/001-catalog-browse/quickstart.md の手順に従い手動動作確認
 
 ---
 

@@ -4,22 +4,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProducts, createProduct } from '@/domains/catalog/api';
 import { productRepository } from '@/infrastructure/repositories/product';
-import { getServerSession, createGuestSession } from '@/infrastructure/auth/session';
-import { success, error } from '@/foundation/errors/response';
-import { handleError, ErrorCode } from '@/foundation/errors/handler';
-import { logger } from '@/foundation/logging/logger';
+import { getServerSession } from '@/infrastructure/auth/session';
+import { createGuestSession } from '@/infrastructure/auth/session';
+import { success } from '@/foundation/errors/response';
+import { createRouteHandler } from '@/templates/api/route-handler';
+import type { Session } from '@/foundation/auth/session';
+
+const publicHandler = createRouteHandler<Session>({ getSession: getServerSession, requireAuth: false });
+const authHandler = createRouteHandler<Session>({ getSession: getServerSession });
 
 export async function GET(request: NextRequest) {
-  try {
-    // 商品一覧は公開API（認証不要）
-    const session = await getServerSession();
-
-    const { searchParams } = new URL(request.url);
+  return publicHandler.handler(request, async (req, ctx) => {
+    const session = ctx.session as Session | null;
+    const { searchParams } = new URL(req.url);
     const input = {
       page: searchParams.get('page') || '1',
-      limit: searchParams.get('limit') || '20',
+      limit: searchParams.get('limit') || '12',
       // 未認証の場合はpublishedのみ表示
       status: session ? (searchParams.get('status') || undefined) : 'published',
+      keyword: searchParams.get('keyword') || undefined,
     };
 
     const result = await getProducts(input, {
@@ -28,39 +31,17 @@ export async function GET(request: NextRequest) {
     });
 
     return NextResponse.json(success(result));
-  } catch (err) {
-    const result = handleError(err);
-    logger.error('GET /api/catalog/products error:', err instanceof Error ? err : undefined);
-    return NextResponse.json(
-      error(result.code, result.message, result.fieldErrors),
-      { status: result.httpStatus }
-    );
-  }
+  });
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    const session = await getServerSession();
-    if (!session) {
-      return NextResponse.json(
-        error(ErrorCode.UNAUTHORIZED, 'ログインが必要です'),
-        { status: 401 }
-      );
-    }
-
-    const body = await request.json();
+  return authHandler.handler(request, async (req, ctx) => {
+    const body = await req.json();
     const result = await createProduct(body, {
-      session,
+      session: ctx.session,
       repository: productRepository,
     });
 
     return NextResponse.json(success(result), { status: 201 });
-  } catch (err) {
-    const result = handleError(err);
-    logger.error('POST /api/catalog/products error:', err instanceof Error ? err : undefined);
-    return NextResponse.json(
-      error(result.code, result.message, result.fieldErrors),
-      { status: result.httpStatus }
-    );
-  }
+  });
 }
