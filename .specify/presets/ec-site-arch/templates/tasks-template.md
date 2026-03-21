@@ -88,11 +88,15 @@ Every task MUST strictly follow this format:
 
 Task descriptions: **AC/FR number references + file path + test execution command** only. Omit detailed test case descriptions and implementation step listings (the implement phase derives these from spec.md/contracts/samples).
 
-**Example (Red unit)**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts (AC-5, FR-004). Test target: createOrder. pnpm test:unit:only tests/unit/domains/orders/us1/ to confirm FAIL`
+**Example (Red test creation)**: `- [ ] T008 [P] [US1] Create unit tests in tests/unit/domains/orders/us1/create-order.test.ts (AC-5, FR-004). Test target: createOrder`
 
-**Example (Red E2E)**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts (AC-5). pnpm test:e2e:red tests/e2e/orders-us1.spec.ts to confirm FAIL`
+**Example (Red test creation E2E)**: `- [ ] T009 [US1] Create E2E tests in tests/e2e/orders-us1.spec.ts (AC-5)`
 
-**Example (Green)**: `- [ ] T012 [US1] src/domains/orders/api/index.ts createOrder implementation. Reference samples. pnpm test:unit ... to confirm PASS`
+**Example (Red test execution)**: `- [ ] T012 [US1] Run pnpm test:unit:only tests/unit/domains/orders/us1/ to confirm FAIL`
+
+**Example (Red E2E execution)**: `- [ ] T013 [US1] Run pnpm test:e2e:red tests/e2e/orders-us1.spec.ts to confirm FAIL`
+
+**Example (Green)**: `- [ ] T018 [US1] src/domains/orders/api/index.ts createOrder implementation. Reference samples. pnpm test:unit ... to confirm PASS`
 
 **E2E task execution method** (MUST be embedded in E2E task descriptions — Red-2 / Green / Final Phase): Use `pnpm test:e2e:red <path>` or `pnpm test:e2e:green <path>` with Bash tool's `run_in_background: true` and wait for completion notification (server startup and process cleanup are automatic). No `| tail` pipe, no `nohup`, no `&`. Execute once only, no re-runs.
 ---
@@ -161,10 +165,13 @@ Scaffolding tasks MUST follow this structure:
 > Prohibited: bare toThrow(), conditional assertions (if->expect), it.todo/skip, test name containing "not implemented"
 
 - [ ] TXXX [US1] Decompose AC Then clauses: output consequence table (AC / Then clause / Consequence / Assertion target) for all ACs of US1. Must complete before writing tests
-- [ ] T012 [P] [US1] Unit tests in tests/unit/domains/<domain>/us1/ (AC-N, FR-NNN). pnpm test:unit:only tests/unit/domains/<domain>/us1/ to confirm FAIL
-- [ ] T013 [P] [US1] Integration tests in tests/integration/domains/<domain>/us1/ (AC-N). pnpm test:integration:only tests/integration/domains/<domain>/us1/ to confirm FAIL
-- [ ] T014 [US1] E2E tests in tests/e2e/<domain>-us1.spec.ts (AC-N). pnpm test:e2e:red tests/e2e/<domain>-us1.spec.ts to confirm FAIL
+- [ ] T012 [P] [US1] Create unit tests in tests/unit/domains/<domain>/us1/ (AC-N, FR-NNN)
+- [ ] T013 [P] [US1] Create integration tests in tests/integration/domains/<domain>/us1/ (AC-N)
+- [ ] T014 [US1] Create E2E tests in tests/e2e/<domain>-us1.spec.ts (AC-N)
 - [ ] TXXX [US1] Verify consequence coverage: cross-check AC Then decomposition table against test assertions. Add missing assertions before test execution
+- [ ] TXXX [P] [US1] Run pnpm test:unit:only tests/unit/domains/<domain>/us1/ to confirm FAIL
+- [ ] TXXX [P] [US1] Run pnpm test:integration:only tests/integration/domains/<domain>/us1/ to confirm FAIL
+- [ ] TXXX [US1] Run pnpm test:e2e:red tests/e2e/<domain>-us1.spec.ts to confirm FAIL
 - [ ] TXXX [US1] Run `pnpm red:lint tests/unit/domains/<domain>/us1/ tests/integration/domains/<domain>/us1/ tests/e2e/<domain>-us1.spec.ts` and confirm exit 0
 
 ### Green

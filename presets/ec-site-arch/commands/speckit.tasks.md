@@ -145,8 +145,14 @@ Each user story phase MUST have sub-sections: `### Red`, `### Green`, `### Refac
 - **Green**: `pnpm green:lint src/domains/ tests/unit/domains/<domain>/us<N>/ tests/integration/domains/<domain>/us<N>/ tests/e2e/<domain>-us<N>.spec.ts` exit 0 必須（Refactor 開始前）
 
 **Red フェーズ必須タスク**（各 US の Red セクションに独立タスクとして必ず含めること）:
-- **Then 節分解**: テスト作成前に対象 US の全 AC の Then 節を分解し帰結テーブル（AC番号・Then節・帰結・アサーション対象の4列）を出力するタスクを生成。テストコード作成タスクより前に配置すること
-- **帰結カバレッジ照合**: テストコード作成後・テスト実行前に、Then 節分解テーブルの各帰結に対応する `expect()` アサーションがテストコードに存在するか照合するタスクを生成。テスト作成タスクの後・テスト実行タスクの前に配置すること
+- **Then 節分解**: テスト作成前に対象 US の全 AC の Then 節を分解し帰結テーブルを出力するタスク。テスト作成タスクより前に配置
+- **テスト作成**（Unit / Integration / E2E）: テストコードの作成のみ。実行コマンドを含めない
+- **帰結カバレッジ照合**: Unit・Integration・E2E の全テスト作成後に照合するタスク。E2E 作成タスクの後に配置
+- **テスト実行**（Unit / Integration / E2E）: 帰結カバレッジ照合の後に配置。作成タスクとは別タスクにすること
+- **red:lint**: テスト実行タスクの後に配置
+
+**Red セクションのタスク配置順**:
+1. Then 節分解 → 2. テスト作成（Unit [P] / Integration [P] / E2E）→ 3. 帰結カバレッジ照合 → 4. テスト実行（Unit [P] / Integration [P] / E2E）→ 5. red:lint
 
 **Red フェーズ共通禁止パターン**（`### Red` 冒頭に1回だけ記載。個別タスクには繰り返さない）:
 `⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」`
@@ -164,13 +170,17 @@ Each user story phase MUST have sub-sections: `### Red`, `### Green`, `### Refac
 
 ### Task Description Brevity (REQUIRED)
 
-タスク記述は **AC/FR 番号参照 + ファイルパス + テスト実行コマンド** のみ。テストケースの詳細説明や実装ステップの列挙は省略する（implement フェーズが spec.md/contracts/サンプルから導出する）。
+タスク記述は **AC/FR 番号参照 + ファイルパス** のみ。テストケースの詳細説明や実装ステップの列挙は省略する（implement フェーズが spec.md/contracts/サンプルから導出する）。**テスト作成とテスト実行は別タスクにする**（作成タスクにコマンドを含めない）。
 
-**例（Red 単体）**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts を作成 (AC-5, FR-004)。テスト対象: createOrder。pnpm test:unit:only tests/unit/domains/orders/us1/ で FAIL 確認`
+**例（Red テスト作成）**: `- [ ] T008 [P] [US1] tests/unit/domains/orders/us1/create-order.test.ts を作成 (AC-5, FR-004)。テスト対象: createOrder`
 
-**例（Red E2E）**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-5)。pnpm test:e2e:red tests/e2e/orders-us1.spec.ts を実行し FAIL 確認`
+**例（Red E2E 作成）**: `- [ ] T009 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-5)`
 
-**例（Green）**: `- [ ] T012 [US1] src/domains/orders/api/index.ts の createOrder を実装。サンプル参照。pnpm test:unit ... で PASS 確認`
+**例（Red テスト実行）**: `- [ ] T012 [US1] pnpm test:unit:only tests/unit/domains/orders/us1/ を実行し FAIL 確認`
+
+**例（Red E2E 実行）**: `- [ ] T013 [US1] pnpm test:e2e:red tests/e2e/orders-us1.spec.ts を実行し FAIL 確認`
+
+**例（Green）**: `- [ ] T018 [US1] src/domains/orders/api/index.ts の createOrder を実装。サンプル参照。pnpm test:unit ... で PASS 確認`
 
 **E2E タスク実行方法（タスク記述に必ず含めること）**: E2E タスク（Red-2 / Green / Final Phase）の記述には `pnpm test:e2e:red <path>` または `pnpm test:e2e:green <path>` を Bash ツールの `run_in_background: true` で実行し完了通知を待つこと（サーバー起動・プロセス掃除は自動）。1回のみ・再実行禁止。**禁止: `| tail`・`| head`・`| grep` 等のパイプ、`nohup`、`&`**
 ### Checklist Format (REQUIRED)
