@@ -90,9 +90,11 @@ export default function CheckoutPage() {
                     <span data-testid="checkout-total">{formatPrice(total)}</span>
                   </div>
                 </div>
-                <Button className="mt-6 w-full py-3 text-base" onClick={handleSubmitOrder} disabled={isSubmitting}>
-                  {isSubmitting ? '注文処理中...' : '注文を確定'}
-                </Button>
+                <div className="mt-6 text-right">
+                  <Button onClick={handleSubmitOrder} disabled={isSubmitting}>
+                    {isSubmitting ? '注文処理中...' : '注文を確定'}
+                  </Button>
+                </div>
               </div>
             </>
           );

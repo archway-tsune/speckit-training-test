@@ -9,6 +9,7 @@ import {
   GetOrdersInputSchema,
   GetOrderByIdInputSchema,
   CreateOrderInputSchema,
+  UpdateOrderStatusInputSchema,
   ValidStatusTransitions,
   type OrderItem,
   type OrderRepository,
@@ -107,6 +108,17 @@ export async function createOrder(rawInput: unknown, context: OrdersContext): Pr
   return order;
 }
 
-export function updateOrderStatus(_rawInput: unknown, _context: OrdersContext): Promise<UpdateOrderStatusOutput> {
-  throw new NotImplementedError('orders', 'updateOrderStatus');
+export async function updateOrderStatus(rawInput: unknown, context: OrdersContext): Promise<UpdateOrderStatusOutput> {
+  authorize(context.session, 'admin');
+  const input = validate(UpdateOrderStatusInputSchema, rawInput);
+
+  const order = await context.repository.findById(input.id);
+  if (!order) throw new NotFoundError('注文が見つかりません');
+
+  const allowedTransitions = ValidStatusTransitions[order.status];
+  if (!allowedTransitions.includes(input.status)) {
+    throw new InvalidStatusTransitionError();
+  }
+
+  return context.repository.updateStatus(input.id, input.status);
 }

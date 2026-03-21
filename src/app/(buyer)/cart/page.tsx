@@ -53,7 +53,7 @@ export default function CartPage() {
               onRemove={handleRemove}
             />
             {cartData.items.length > 0 && (
-              <div className="mt-6 text-right">
+              <div className="mx-auto max-w-4xl mt-4 text-right">
                 <Button variant="primary" onClick={() => router.push('/checkout')}>
                   注文手続きへ
                 </Button>

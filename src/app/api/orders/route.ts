@@ -7,9 +7,9 @@ import { orderRepository, cartFetcher } from '@/infrastructure/repositories/orde
 import { getServerSession } from '@/infrastructure/auth/session';
 import { success } from '@/foundation/errors/response';
 import { createRouteHandler } from '@/templates/api/route-handler';
-import type { SessionData } from '@/foundation/auth/session';
+import type { Session } from '@/foundation/auth/session';
 
-const { handler } = createRouteHandler<SessionData>({ getSession: getServerSession });
+const { handler } = createRouteHandler<Session>({ getSession: getServerSession });
 
 export async function GET(request: NextRequest) {
   return handler(request, async (req, ctx) => {

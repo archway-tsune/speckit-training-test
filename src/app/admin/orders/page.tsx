@@ -6,10 +6,10 @@ import { useFetch } from '@/components/hooks/useFetch';
 import { DataView } from '@/components/data-display/DataView';
 import { Select } from '@/components/form';
 import { Pagination } from '@/components/navigation/Pagination';
-import { StatusBadge, orderStatusLabels, orderStatusColors } from '@/components/data-display/StatusBadge';
+import { StatusBadge } from '@/components/data-display/StatusBadge';
+import { orderStatusLabels, orderStatusColors } from '@/components/data-display/order-status';
 import { formatPrice, formatDate } from '@/components/utils/format';
-import { Button } from '@/components/form';
-import type { GetOrdersOutput, OrderStatus } from '@/contracts/orders';
+import type { GetOrdersOutput } from '@/contracts/orders';
 
 export default function AdminOrdersPage() {
   const router = useRouter();
@@ -65,21 +65,17 @@ export default function AdminOrdersPage() {
                     <th className="px-4 py-3 text-left text-sm font-medium text-base-900/60">商品数</th>
                     <th className="px-4 py-3 text-left text-sm font-medium text-base-900/60">合計</th>
                     <th className="px-4 py-3 text-left text-sm font-medium text-base-900/60">ステータス</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-base-900/60">操作</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-base-900/10">
                   {d.orders.map((order) => (
-                    <tr key={order.id}>
+                    <tr key={order.id} className="cursor-pointer hover:bg-base-100 transition-colors" onClick={() => router.push(`/admin/orders/${order.id}`)}>
                       <td className="px-4 py-3 text-sm text-base-900">{order.id.slice(0, 8)}...</td>
                       <td className="px-4 py-3 text-sm text-base-900">{formatDate(new Date(order.createdAt))}</td>
                       <td className="px-4 py-3 text-sm text-base-900">{order.items.length}点</td>
                       <td className="px-4 py-3 text-sm font-medium text-base-900">{formatPrice(order.total)}</td>
                       <td className="px-4 py-3">
                         <StatusBadge status={order.status} statusColors={orderStatusColors} statusLabels={orderStatusLabels} />
-                      </td>
-                      <td className="px-4 py-3">
-                        <Button variant="ghost" onClick={() => router.push(`/admin/orders/${order.id}`)}>詳細</Button>
                       </td>
                     </tr>
                   ))}

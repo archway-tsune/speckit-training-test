@@ -19,7 +19,7 @@ async function loginAsAdmin(page: import('@playwright/test').Page) {
   await page.locator('#email').fill('admin@example.com');
   await page.locator('#password').fill('demo');
   await page.getByRole('button', { name: /ログイン/ }).click();
-  await page.waitForURL(/\/admin/);
+  await page.waitForURL(/\/admin(?!\/login)/);
   await page.waitForLoadState('networkidle');
 }
 
@@ -55,15 +55,16 @@ test.describe('管理者の注文管理 — US3', () => {
     await createOrderAsBuyer(page);
 
     // ログアウトして admin でログイン
+    // red-lint-disable E1 — /logout はクライアントリダイレクトのため networkidle 到達不可
     await page.goto('/logout');
-    await page.waitForLoadState('networkidle');
+    await page.waitForURL(/\/login/, { timeout: 5000 });
     await loginAsAdmin(page);
 
     await page.goto('/admin/orders');
     await page.waitForLoadState('networkidle');
 
     // AC-1 (1): 注文一覧タイトルが表示される
-    await expect(page.locator('h1')).toContainText('注文管理', { timeout: 0 });
+    await expect(page.getByRole('heading', { name: '注文管理' })).toBeVisible({ timeout: 0 });
     // AC-1 (1): 注文行が存在する
     const orderRows = page.locator('table tbody tr');
     await expect(orderRows.first()).toBeVisible({ timeout: 5000 });
@@ -76,8 +77,9 @@ test.describe('管理者の注文管理 — US3', () => {
     await loginAsBuyer(page);
     await createOrderAsBuyer(page);
 
+    // red-lint-disable E1 — /logout はクライアントリダイレクトのため networkidle 到達不可
     await page.goto('/logout');
-    await page.waitForLoadState('networkidle');
+    await page.waitForURL(/\/login/, { timeout: 5000 });
     await loginAsAdmin(page);
 
     await page.goto('/admin/orders');
@@ -101,8 +103,9 @@ test.describe('管理者の注文管理 — US3', () => {
     await loginAsBuyer(page);
     await createOrderAsBuyer(page);
 
+    // red-lint-disable E1 — /logout はクライアントリダイレクトのため networkidle 到達不可
     await page.goto('/logout');
-    await page.waitForLoadState('networkidle');
+    await page.waitForURL(/\/login/, { timeout: 5000 });
     await loginAsAdmin(page);
 
     await page.goto('/admin/orders');
@@ -126,8 +129,8 @@ test.describe('管理者の注文管理 — US3', () => {
     await page.locator('[data-testid="confirm-button"]').click();
     await page.waitForLoadState('networkidle');
 
-    // ステータスが「確認済み」に更新される
-    await expect(page.locator('[data-testid="status-badge"]').first()).toContainText('確認済み', { timeout: 5000 });
+    // ステータスが「確定済み」に更新される
+    await expect(page.locator('[data-testid="status-badge"]').first()).toContainText('確定済み', { timeout: 5000 });
   });
 
   test('AC-8: delivered からのステータス変更不可', async ({ page }) => {
@@ -135,8 +138,9 @@ test.describe('管理者の注文管理 — US3', () => {
     await loginAsBuyer(page);
     await createOrderAsBuyer(page);
 
+    // red-lint-disable E1 — /logout はクライアントリダイレクトのため networkidle 到達不可
     await page.goto('/logout');
-    await page.waitForLoadState('networkidle');
+    await page.waitForURL(/\/login/, { timeout: 5000 });
     await loginAsAdmin(page);
 
     await page.goto('/admin/orders');
@@ -154,7 +158,7 @@ test.describe('管理者の注文管理 — US3', () => {
     await expect(page.locator('[data-testid="confirm-dialog"]')).toBeVisible({ timeout: 5000 });
     await page.locator('[data-testid="confirm-button"]').click();
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('[data-testid="status-badge"]').first()).toContainText('確認済み', { timeout: 5000 });
+    await expect(page.locator('[data-testid="status-badge"]').first()).toContainText('確定済み', { timeout: 5000 });
 
     // confirmed → shipped
     await page.locator('[data-testid="status-select"]').selectOption('shipped');

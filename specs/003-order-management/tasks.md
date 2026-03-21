@@ -155,17 +155,17 @@
 
 ### Green
 
-- [ ] T069 [US3] src/domains/orders/api/index.ts の updateOrderStatus を実装。ステートマシン: validateStatusTransition(current, target) で遷移検証。admin 専用。サンプル参照
-- [ ] T070 [US3] src/app/admin/orders/page.tsx を実装: useFetch + DataView + Select ステータスフィルタ + 注文テーブル + Pagination
-- [ ] T071 [US3] src/app/admin/orders/[id]/page.tsx を実装: useFetch + DataView + ステータス更新（有効な遷移先のみ表示 + ConfirmDialog）
-- [ ] T072 [US3] pnpm test:unit:only tests/unit/domains/orders/us3/ で PASS 確認
-- [ ] T073 [US3] pnpm test:integration:only tests/integration/domains/orders/us3/ で PASS 確認
-- [ ] T074 [US3] pnpm test:e2e:green tests/e2e/orders-us3.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
-- [ ] T075 [US3] pnpm green:lint src/domains/ tests/unit/domains/orders/us3/ tests/integration/domains/orders/us3/ tests/e2e/orders-us3.spec.ts を実行し exit 0 確認
+- [X] T069 [US3] src/domains/orders/api/index.ts の updateOrderStatus を実装。ステートマシン: validateStatusTransition(current, target) で遷移検証。admin 専用。サンプル参照
+- [X] T070 [US3] src/app/admin/orders/page.tsx を実装: useFetch + DataView + Select ステータスフィルタ + 注文テーブル + Pagination
+- [X] T071 [US3] src/app/admin/orders/[id]/page.tsx を実装: useFetch + DataView + ステータス更新（有効な遷移先のみ表示 + ConfirmDialog）
+- [X] T072 [US3] pnpm test:unit:only tests/unit/domains/orders/us3/ で PASS 確認
+- [X] T073 [US3] pnpm test:integration:only tests/integration/domains/orders/us3/ で PASS 確認
+- [X] T074 [US3] pnpm test:e2e:green tests/e2e/orders-us3.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
+- [X] T075 [US3] pnpm green:lint src/domains/ tests/unit/domains/orders/us3/ tests/integration/domains/orders/us3/ tests/e2e/orders-us3.spec.ts を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T076 [US3] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
+- [X] T076 [US3] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
 
 **チェックポイント**: US3 完了。管理者による注文管理（フィルタ・ステータス更新）が動作
 
@@ -181,27 +181,27 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T077 [US4] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
-- [ ] T078 [P] [US4] tests/unit/domains/orders/us4/usecase.test.ts を作成 (AC-4)。テスト対象: getOrders/getOrderById の認可チェック（buyer が admin 操作を試行）
-- [ ] T079 [P] [US4] tests/integration/domains/orders/us4/api.test.ts を作成 (AC-1〜AC-4)。API レベルの認証・認可検証
-- [ ] T080 [US4] tests/e2e/orders-us4.spec.ts を作成 (AC-1〜AC-4)。未ログインリダイレクト・ログイン後復帰・buyer の管理者ページアクセス拒否
-- [ ] T081 [US4] 帰結カバレッジ照合
-- [ ] T082 [P] [US4] pnpm test:unit:only tests/unit/domains/orders/us4/ を実行し FAIL 確認
-- [ ] T083 [P] [US4] pnpm test:integration:only tests/integration/domains/orders/us4/ を実行し FAIL 確認
-- [ ] T084 [US4] pnpm test:e2e:red tests/e2e/orders-us4.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
-- [ ] T085 [US4] pnpm red:lint tests/unit/domains/orders/us4/ tests/integration/domains/orders/us4/ tests/e2e/orders-us4.spec.ts を実行し exit 0 確認
+- [X] T077 [US4] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
+- [X] T078 [P] [US4] tests/unit/domains/orders/us4/usecase.test.ts を作成 (AC-4)。テスト対象: getOrders/getOrderById の認可チェック（buyer が admin 操作を試行）
+- [X] T079 [P] [US4] tests/integration/domains/orders/us4/api.test.ts を作成 (AC-1〜AC-4)。API レベルの認証・認可検証
+- [X] T080 [US4] tests/e2e/orders-us4.spec.ts を作成 (AC-1〜AC-4)。未ログインリダイレクト・ログイン後復帰・buyer の管理者ページアクセス拒否
+- [X] T081 [US4] 帰結カバレッジ照合
+- [X] T082 [P] [US4] pnpm test:unit:only tests/unit/domains/orders/us4/ を実行し FAIL 確認
+- [X] T083 [P] [US4] pnpm test:integration:only tests/integration/domains/orders/us4/ を実行し FAIL 確認
+- [X] T084 [US4] pnpm test:e2e:red tests/e2e/orders-us4.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
+- [X] T085 [US4] pnpm red:lint tests/unit/domains/orders/us4/ tests/integration/domains/orders/us4/ tests/e2e/orders-us4.spec.ts を実行し exit 0 確認
 
 ### Green
 
-- [ ] T086 [US4] アクセス制御は BuyerLayout/AdminLayout で自動処理済み。US1〜US3 の実装で認証・認可が動作していることを確認。不足があれば追加実装
-- [ ] T087 [US4] pnpm test:unit:only tests/unit/domains/orders/us4/ で PASS 確認
-- [ ] T088 [US4] pnpm test:integration:only tests/integration/domains/orders/us4/ で PASS 確認
-- [ ] T089 [US4] pnpm test:e2e:green tests/e2e/orders-us4.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
-- [ ] T090 [US4] pnpm green:lint src/domains/ tests/unit/domains/orders/us4/ tests/integration/domains/orders/us4/ tests/e2e/orders-us4.spec.ts を実行し exit 0 確認
+- [X] T086 [US4] アクセス制御は BuyerLayout/AdminLayout で自動処理済み。US1〜US3 の実装で認証・認可が動作していることを確認。不足があれば追加実装
+- [X] T087 [US4] pnpm test:unit:only tests/unit/domains/orders/us4/ で PASS 確認
+- [X] T088 [US4] pnpm test:integration:only tests/integration/domains/orders/us4/ で PASS 確認
+- [X] T089 [US4] pnpm test:e2e:green tests/e2e/orders-us4.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
+- [X] T090 [US4] pnpm green:lint src/domains/ tests/unit/domains/orders/us4/ tests/integration/domains/orders/us4/ tests/e2e/orders-us4.spec.ts を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T091 [US4] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
+- [X] T091 [US4] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
 
 **チェックポイント**: US4 完了。アクセス制御・リダイレクト・権限拒否が動作
 
@@ -211,12 +211,12 @@
 
 **目的**: 全体品質確認と最終検証
 
-- [ ] T092 pnpm typecheck を実行し exit 0 確認
-- [ ] T093 pnpm lint を実行し exit 0 確認
-- [ ] T094 pnpm test:unit --coverage を実行しカバレッジ 80% 以上を確認
-- [ ] T095 pnpm test:integration を実行し全テスト PASS 確認
-- [ ] T096 pnpm test:e2e:full を Bash の run_in_background: true で実行し完了通知を待つ。全テスト PASS 確認
-- [ ] T097 tasks.md の全タスクチェックボックスが [X] であることを最終確認
+- [X] T092 pnpm typecheck を実行し exit 0 確認
+- [X] T093 pnpm lint を実行し exit 0 確認
+- [X] T094 pnpm test:unit --coverage を実行しカバレッジ 80% 以上を確認
+- [X] T095 pnpm test:integration を実行し全テスト PASS 確認
+- [X] T096 pnpm test:e2e:full を Bash の run_in_background: true で実行し完了通知を待つ。全テスト PASS 確認
+- [X] T097 tasks.md の全タスクチェックボックスが [X] であることを最終確認
 
 ---
 

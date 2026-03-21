@@ -63,7 +63,7 @@ Each user story phase MUST have sub-sections: `### Red`, `### Green`, `### Refac
 **Red phase common prohibitions** (stated once at `### Red` header, not repeated per task):
 `Prohibited: bare toThrow(), conditional assertions (if->expect), it.todo/skip, test name containing "not implemented"`
 
-**AC coverage**: Decompose each Then clause into verification points and specify test responsibility layer. Assign E2E even for "already covered" ACs. **AC -> test creation 1:1**: Assign each AC to a "test creation" task ("execution only" is prohibited). ACs with different responsibility layers go into separate tasks. **After test creation, verify coverage**: cross-check each consequence in the Then decomposition table against `expect()` assertions in test code. Add missing assertions before running tests.
+**AC coverage**: Decompose each Then clause into verification points and specify test responsibility layer. Assign E2E even for "already covered" ACs. **AC -> test creation 1:1**: Assign each AC to a "test creation" task ("execution only" is prohibited). ACs with different responsibility layers go into separate tasks. **After test creation, verify coverage**: Read all test files and list `expect()` assertions before filling the coverage table (no guessing from memory). Each cell must contain an actual `expect()` summary from the code. "Indirect verification", "covered by existing", "guaranteed by component" = FAIL. A consequence where ALL columns are `—` or empty = FAIL (at least one column must have an actual `expect()`). After completing the table, verify each cell can be traced to a specific file and line number; untraceable cells = FAIL.
 
 ## Checklist Format (REQUIRED)
 
