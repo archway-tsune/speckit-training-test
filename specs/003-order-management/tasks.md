@@ -9,8 +9,8 @@
 
 **目的**: 依存関係の確認とプロジェクト準備
 
-- [ ] T001 `pnpm install` で依存関係をインストール
-- [ ] T002 `pnpm exec playwright install --with-deps chromium` で Playwright ブラウザをインストール
+- [X] T001 `pnpm install` で依存関係をインストール
+- [X] T002 `pnpm exec playwright install --with-deps chromium` で Playwright ブラウザをインストール
 
 ---
 
@@ -20,8 +20,8 @@
 
 **⚠️ 重要**: このフェーズが完了するまでユーザーストーリーの作業を開始できない
 
-- [ ] T003 src/contracts/orders.ts の OrderSchema を更新: `totalAmount` を削除し `subtotal`, `tax`, `total` の3フィールドを追加。OrderRepository.create の型も自動追従。data-model.md 参照
-- [ ] T004 src/infrastructure/repositories/order.ts を OrderSchema の変更に合わせて更新: create メソッドで subtotal/tax/total を保持
+- [X] T003 src/contracts/orders.ts の OrderSchema を更新: `totalAmount` を削除し `subtotal`, `tax`, `total` の3フィールドを追加。OrderRepository.create の型も自動追従。data-model.md 参照
+- [X] T004 src/infrastructure/repositories/order.ts を OrderSchema の変更に合わせて更新: create メソッドで subtotal/tax/total を保持
 
 **チェックポイント**: 契約・インフラ更新完了
 
@@ -31,20 +31,20 @@
 
 **目的**: plan.md のプロジェクト構造に基づき全 US 分のスタブを一括生成。Red テスト作成の前提条件
 
-- [ ] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。`src/app/(samples)/sample/api/` のサンプル Route（orders 関連）を Read。`src/samples/domains/orders/` のサンプルドメイン UI を Read。フック（useFetch/useFormSubmit）のソースを Read し API を把握
-- [ ] T006 src/app/api/orders/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）。前準備で読んだサンプルに従う
-- [ ] T007 src/app/api/orders/[id]/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）
-- [ ] T008 src/domains/orders/api/index.ts のスタブを更新: 全ユースケース関数に `throw new NotImplementedError()`。先頭に `// @see barrel:` コメント付与（前準備で読んだバレルの全エクスポートをそのまま列挙）。OrderSchema 変更に伴い型を更新
-- [ ] T009 src/domains/orders/ui/index.tsx のスタブを更新: OrderList・OrderDetail に `throw new NotImplementedError()`（JSX 返却禁止）。先頭に `// @see barrel:` コメント付与。Props 型を contracts から導出
-- [ ] T010 src/app/(buyer)/checkout/page.tsx を更新: useFormSubmit パターン。カート内容表示 + 「注文を確定」ボタン。スタブ状態
-- [ ] T011 src/app/(buyer)/checkout/complete/page.tsx を新規作成: クエリパラメータ `orderId` で注文ID表示 + お礼メッセージ。スタブ状態
-- [ ] T012 src/app/(buyer)/orders/page.tsx を更新: useFetch + DataView + OrderList パターン。コンテナラッパー維持
-- [ ] T013 src/app/(buyer)/orders/[id]/page.tsx を更新: useFetch + DataView + OrderDetail パターン。コンテナラッパー維持
-- [ ] T014 src/app/admin/orders/page.tsx を更新: useFetch + DataView + Select フィルタ パターン。コンテナラッパー追加
-- [ ] T015 src/app/admin/orders/[id]/page.tsx を更新: useFetch + DataView + useFormSubmit パターン。ステータス更新 UI スタブ
-- [ ] T016 src/app/(buyer)/nav.ts に注文履歴リンク `{ href: '/orders', label: '注文履歴' }` を追加
-- [ ] T017 src/app/admin/nav.ts に注文管理リンク `{ href: '/admin/orders', label: '注文管理' }` を追加
-- [ ] T018 `pnpm scaffold:lint` を実行し exit 0 を確認。失敗時はエラーメッセージに従い修正して再実行
+- [X] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。`src/app/(samples)/sample/api/` のサンプル Route（orders 関連）を Read。`src/samples/domains/orders/` のサンプルドメイン UI を Read。フック（useFetch/useFormSubmit）のソースを Read し API を把握
+- [X] T006 src/app/api/orders/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）。前準備で読んだサンプルに従う
+- [X] T007 src/app/api/orders/[id]/route.ts を `createRouteHandler()` で書き換え（手書き try-catch 禁止）
+- [X] T008 src/domains/orders/api/index.ts のスタブを更新: 全ユースケース関数に `throw new NotImplementedError()`。先頭に `// @see barrel:` コメント付与（前準備で読んだバレルの全エクスポートをそのまま列挙）。OrderSchema 変更に伴い型を更新
+- [X] T009 src/domains/orders/ui/index.tsx のスタブを更新: OrderList・OrderDetail に `throw new NotImplementedError()`（JSX 返却禁止）。先頭に `// @see barrel:` コメント付与。Props 型を contracts から導出
+- [X] T010 src/app/(buyer)/checkout/page.tsx を更新: useFormSubmit パターン。カート内容表示 + 「注文を確定」ボタン。スタブ状態
+- [X] T011 src/app/(buyer)/checkout/complete/page.tsx を新規作成: クエリパラメータ `orderId` で注文ID表示 + お礼メッセージ。スタブ状態
+- [X] T012 src/app/(buyer)/orders/page.tsx を更新: useFetch + DataView + OrderList パターン。コンテナラッパー維持
+- [X] T013 src/app/(buyer)/orders/[id]/page.tsx を更新: useFetch + DataView + OrderDetail パターン。コンテナラッパー維持
+- [X] T014 src/app/admin/orders/page.tsx を更新: useFetch + DataView + Select フィルタ パターン。コンテナラッパー追加
+- [X] T015 src/app/admin/orders/[id]/page.tsx を更新: useFetch + DataView + useFormSubmit パターン。ステータス更新 UI スタブ
+- [X] T016 src/app/(buyer)/nav.ts に注文履歴リンク `{ href: '/orders', label: '注文履歴' }` を追加
+- [X] T017 src/app/admin/nav.ts に注文管理リンク `{ href: '/admin/orders', label: '注文管理' }` を追加
+- [X] T018 `pnpm scaffold:lint` を実行し exit 0 を確認。失敗時はエラーメッセージに従い修正して再実行
 
 **チェックポイント**: スキャフォールディング完了。Red テスト作成可能
 
@@ -60,32 +60,32 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T019 [US1] AC-1〜AC-5 の Then 節を分解し帰結テーブル（AC番号・Then節・帰結・アサーション対象の4列）を出力
-- [ ] T020 [P] [US1] tests/unit/domains/orders/us1/usecase.test.ts を作成 (AC-3, AC-4, AC-5, FR-004, FR-005, FR-007)。テスト対象: createOrder
-- [ ] T021 [P] [US1] tests/unit/domains/orders/us1/ui.test.tsx を作成 (AC-1, AC-2, AC-5)。テスト対象: CheckoutView（チェックアウト画面の注文内容表示・注文確定ボタン）。CartView の「注文手続きへ」ボタン表示/非表示
-- [ ] T022 [P] [US1] tests/integration/domains/orders/us1/api.test.ts を作成 (AC-3, FR-004, FR-005)。CreateOrderInputSchema/CreateOrderOutputSchema のスキーマ検証
-- [ ] T023 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-1〜AC-5)。ナビリンク検証含む
-- [ ] T024 [US1] 帰結カバレッジ照合: Then 節分解テーブルの各帰結に対応する expect() が Unit/Integration/E2E テストに存在するか照合。未カバーがあればテスト追記
-- [ ] T025 [P] [US1] pnpm test:unit:only tests/unit/domains/orders/us1/ を実行し FAIL 確認
-- [ ] T026 [P] [US1] pnpm test:integration:only tests/integration/domains/orders/us1/ を実行し FAIL 確認
-- [ ] T027 [US1] pnpm test:e2e:red tests/e2e/orders-us1.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
-- [ ] T028 [US1] pnpm red:lint tests/unit/domains/orders/us1/ tests/integration/domains/orders/us1/ tests/e2e/orders-us1.spec.ts を実行し exit 0 確認
+- [X] T019 [US1] AC-1〜AC-5 の Then 節を分解し帰結テーブル（AC番号・Then節・帰結・アサーション対象の4列）を出力
+- [X] T020 [P] [US1] tests/unit/domains/orders/us1/usecase.test.ts を作成 (AC-3, AC-4, AC-5, FR-004, FR-005, FR-007)。テスト対象: createOrder
+- [X] T021 [P] [US1] tests/unit/domains/orders/us1/ui.test.tsx を作成 (AC-1, AC-2, AC-5)。テスト対象: CheckoutView（チェックアウト画面の注文内容表示・注文確定ボタン）。CartView の「注文手続きへ」ボタン表示/非表示
+- [X] T022 [P] [US1] tests/integration/domains/orders/us1/api.test.ts を作成 (AC-3, FR-004, FR-005)。CreateOrderInputSchema/CreateOrderOutputSchema のスキーマ検証
+- [X] T023 [US1] tests/e2e/orders-us1.spec.ts を作成 (AC-1〜AC-5)。ナビリンク検証含む
+- [X] T024 [US1] 帰結カバレッジ照合: Then 節分解テーブルの各帰結に対応する expect() が Unit/Integration/E2E テストに存在するか照合。未カバーがあればテスト追記
+- [X] T025 [P] [US1] pnpm test:unit:only tests/unit/domains/orders/us1/ を実行し FAIL 確認
+- [X] T026 [P] [US1] pnpm test:integration:only tests/integration/domains/orders/us1/ を実行し FAIL 確認
+- [X] T027 [US1] pnpm test:e2e:red tests/e2e/orders-us1.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
+- [X] T028 [US1] pnpm red:lint tests/unit/domains/orders/us1/ tests/integration/domains/orders/us1/ tests/e2e/orders-us1.spec.ts を実行し exit 0 確認
 
 ### Green
 
-- [ ] T029 [US1] src/domains/orders/api/index.ts の createOrder を実装。カート取得→空チェック→税計算（Math.floor(subtotal*0.1)）→注文作成→カートクリア。サンプル参照
-- [ ] T030 [US1] src/domains/orders/ui/index.tsx は US1 では未使用（checkout は page.tsx 内実装）。必要に応じてスタブ維持
-- [ ] T031 [US1] src/app/(buyer)/checkout/page.tsx を実装: useFetch でカート取得、注文内容表示、「注文を確定」ボタンで POST /api/orders
-- [ ] T032 [US1] src/app/(buyer)/checkout/complete/page.tsx を実装: orderId クエリパラメータから注文ID表示 + お礼メッセージ
-- [ ] T033 [US1] src/app/(buyer)/cart/page.tsx に「注文手続きへ」ボタン追加（カート空なら非表示）。FR-001, FR-002
-- [ ] T034 [US1] pnpm test:unit:only tests/unit/domains/orders/us1/ で PASS 確認
-- [ ] T035 [US1] pnpm test:integration:only tests/integration/domains/orders/us1/ で PASS 確認
-- [ ] T036 [US1] pnpm test:e2e:green tests/e2e/orders-us1.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
-- [ ] T037 [US1] pnpm green:lint src/domains/ tests/unit/domains/orders/us1/ tests/integration/domains/orders/us1/ tests/e2e/orders-us1.spec.ts を実行し exit 0 確認
+- [X] T029 [US1] src/domains/orders/api/index.ts の createOrder を実装。カート取得→空チェック→税計算（Math.floor(subtotal*0.1)）→注文作成→カートクリア。サンプル参照
+- [X] T030 [US1] src/domains/orders/ui/index.tsx は US1 では未使用（checkout は page.tsx 内実装）。必要に応じてスタブ維持
+- [X] T031 [US1] src/app/(buyer)/checkout/page.tsx を実装: useFetch でカート取得、注文内容表示、「注文を確定」ボタンで POST /api/orders
+- [X] T032 [US1] src/app/(buyer)/checkout/complete/page.tsx を実装: orderId クエリパラメータから注文ID表示 + お礼メッセージ
+- [X] T033 [US1] src/app/(buyer)/cart/page.tsx に「注文手続きへ」ボタン追加（カート空なら非表示）。FR-001, FR-002
+- [X] T034 [US1] pnpm test:unit:only tests/unit/domains/orders/us1/ で PASS 確認
+- [X] T035 [US1] pnpm test:integration:only tests/integration/domains/orders/us1/ で PASS 確認
+- [X] T036 [US1] pnpm test:e2e:green tests/e2e/orders-us1.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
+- [X] T037 [US1] pnpm green:lint src/domains/ tests/unit/domains/orders/us1/ tests/integration/domains/orders/us1/ tests/e2e/orders-us1.spec.ts を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T038 [US1] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト（単体・統合・E2E）PASS 確認。E2E: pnpm test:e2e:green tests/e2e/orders-us1.spec.ts を run_in_background: true で実行。コード変更なしの場合はテストスキップ
+- [X] T038 [US1] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト（単体・統合・E2E）PASS 確認。E2E: pnpm test:e2e:green tests/e2e/orders-us1.spec.ts を run_in_background: true で実行。コード変更なしの場合はテストスキップ
 
 **チェックポイント**: US1 完了。チェックアウト→注文確定→完了画面が動作
 
@@ -101,33 +101,33 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T039 [US2] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
-- [ ] T040 [P] [US2] tests/unit/domains/orders/us2/usecase.test.ts を作成 (AC-1, AC-2, AC-4)。テスト対象: getOrders, getOrderById。buyer の自分の注文のみ・ページネーション・他人の注文拒否
-- [ ] T041 [P] [US2] tests/unit/domains/orders/us2/ui.test.tsx を作成 (AC-1, AC-3)。テスト対象: OrderList, OrderDetail。注文ID先頭8桁表示・ステータスバッジ・ページネーション・注文詳細情報表示
-- [ ] T042 [P] [US2] tests/integration/domains/orders/us2/api.test.ts を作成 (AC-1, AC-2)。GetOrdersInputSchema/GetOrdersOutputSchema/GetOrderByIdInputSchema のスキーマ検証
-- [ ] T043 [US2] tests/e2e/orders-us2.spec.ts を作成 (AC-1〜AC-4)。ナビリンク検証含む
-- [ ] T044 [US2] 帰結カバレッジ照合
-- [ ] T045 [P] [US2] pnpm test:unit:only tests/unit/domains/orders/us2/ を実行し FAIL 確認
-- [ ] T046 [P] [US2] pnpm test:integration:only tests/integration/domains/orders/us2/ を実行し FAIL 確認
-- [ ] T047 [US2] pnpm test:e2e:red tests/e2e/orders-us2.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
-- [ ] T048 [US2] pnpm red:lint tests/unit/domains/orders/us2/ tests/integration/domains/orders/us2/ tests/e2e/orders-us2.spec.ts を実行し exit 0 確認
+- [X] T039 [US2] AC-1〜AC-4 の Then 節を分解し帰結テーブルを出力
+- [X] T040 [P] [US2] tests/unit/domains/orders/us2/usecase.test.ts を作成 (AC-1, AC-2, AC-4)。テスト対象: getOrders, getOrderById。buyer の自分の注文のみ・ページネーション・他人の注文拒否
+- [X] T041 [P] [US2] tests/unit/domains/orders/us2/ui.test.tsx を作成 (AC-1, AC-3)。テスト対象: OrderList, OrderDetail。注文ID先頭8桁表示・ステータスバッジ・ページネーション・注文詳細情報表示
+- [X] T042 [P] [US2] tests/integration/domains/orders/us2/api.test.ts を作成 (AC-1, AC-2)。GetOrdersInputSchema/GetOrdersOutputSchema/GetOrderByIdInputSchema のスキーマ検証
+- [X] T043 [US2] tests/e2e/orders-us2.spec.ts を作成 (AC-1〜AC-4)。ナビリンク検証含む
+- [X] T044 [US2] 帰結カバレッジ照合
+- [X] T045 [P] [US2] pnpm test:unit:only tests/unit/domains/orders/us2/ を実行し FAIL 確認
+- [X] T046 [P] [US2] pnpm test:integration:only tests/integration/domains/orders/us2/ を実行し FAIL 確認
+- [X] T047 [US2] pnpm test:e2e:red tests/e2e/orders-us2.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
+- [X] T048 [US2] pnpm red:lint tests/unit/domains/orders/us2/ tests/integration/domains/orders/us2/ tests/e2e/orders-us2.spec.ts を実行し exit 0 確認
 
 ### Green
 
-- [ ] T049 [US2] src/domains/orders/api/index.ts の getOrders を実装。buyer は自分の注文のみ。ページネーション付き。サンプル参照
-- [ ] T050 [US2] src/domains/orders/api/index.ts の getOrderById を実装。buyer は自分の注文のみ。他人の注文は NotFoundError
-- [ ] T051 [US2] src/domains/orders/ui/index.tsx の OrderList を実装。注文ID先頭8桁・注文日・商品数・合計金額・ステータス表示。Pagination・StatusBadge 使用
-- [ ] T052 [US2] src/domains/orders/ui/index.tsx の OrderDetail を実装。注文全情報表示。BackButton・StatusBadge・formatPrice・formatDateTime 使用
-- [ ] T053 [US2] src/app/(buyer)/orders/page.tsx を実装: useFetch + DataView + OrderList。ページネーション・注文クリックで詳細遷移
-- [ ] T054 [US2] src/app/(buyer)/orders/[id]/page.tsx を実装: useFetch + DataView + OrderDetail。戻るボタンで一覧へ
-- [ ] T055 [US2] pnpm test:unit:only tests/unit/domains/orders/us2/ で PASS 確認
-- [ ] T056 [US2] pnpm test:integration:only tests/integration/domains/orders/us2/ で PASS 確認
-- [ ] T057 [US2] pnpm test:e2e:green tests/e2e/orders-us2.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
-- [ ] T058 [US2] pnpm green:lint src/domains/ tests/unit/domains/orders/us2/ tests/integration/domains/orders/us2/ tests/e2e/orders-us2.spec.ts を実行し exit 0 確認
+- [X] T049 [US2] src/domains/orders/api/index.ts の getOrders を実装。buyer は自分の注文のみ。ページネーション付き。サンプル参照
+- [X] T050 [US2] src/domains/orders/api/index.ts の getOrderById を実装。buyer は自分の注文のみ。他人の注文は NotFoundError
+- [X] T051 [US2] src/domains/orders/ui/index.tsx の OrderList を実装。注文ID先頭8桁・注文日・商品数・合計金額・ステータス表示。Pagination・StatusBadge 使用
+- [X] T052 [US2] src/domains/orders/ui/index.tsx の OrderDetail を実装。注文全情報表示。BackButton・StatusBadge・formatPrice・formatDateTime 使用
+- [X] T053 [US2] src/app/(buyer)/orders/page.tsx を実装: useFetch + DataView + OrderList。ページネーション・注文クリックで詳細遷移
+- [X] T054 [US2] src/app/(buyer)/orders/[id]/page.tsx を実装: useFetch + DataView + OrderDetail。戻るボタンで一覧へ
+- [X] T055 [US2] pnpm test:unit:only tests/unit/domains/orders/us2/ で PASS 確認
+- [X] T056 [US2] pnpm test:integration:only tests/integration/domains/orders/us2/ で PASS 確認
+- [X] T057 [US2] pnpm test:e2e:green tests/e2e/orders-us2.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。PASS 確認
+- [X] T058 [US2] pnpm green:lint src/domains/ tests/unit/domains/orders/us2/ tests/integration/domains/orders/us2/ tests/e2e/orders-us2.spec.ts を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T059 [US2] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
+- [X] T059 [US2] Green で変更した全ファイルを Read しレビュー。リファクタリング実施後、全テスト PASS 確認。コード変更なしの場合はテストスキップ
 
 **チェックポイント**: US2 完了。注文履歴一覧・注文詳細が動作
 
@@ -143,15 +143,15 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T060 [US3] AC-1〜AC-9 の Then 節を分解し帰結テーブルを出力
-- [ ] T061 [P] [US3] tests/unit/domains/orders/us3/usecase.test.ts を作成 (AC-1〜AC-9)。テスト対象: updateOrderStatus。ステートマシン遷移ルール全パターン（正常遷移5種 + 不正遷移2種）、admin 専用認可
-- [ ] T062 [P] [US3] tests/integration/domains/orders/us3/api.test.ts を作成 (AC-1〜AC-9)。UpdateOrderStatusInputSchema/GetOrdersInputSchema のスキーマ検証。ステータスフィルタ検証
-- [ ] T063 [US3] tests/e2e/orders-us3.spec.ts を作成 (AC-1〜AC-9)。管理者ナビリンク検証含む
-- [ ] T064 [US3] 帰結カバレッジ照合
-- [ ] T065 [P] [US3] pnpm test:unit:only tests/unit/domains/orders/us3/ を実行し FAIL 確認
-- [ ] T066 [P] [US3] pnpm test:integration:only tests/integration/domains/orders/us3/ を実行し FAIL 確認
-- [ ] T067 [US3] pnpm test:e2e:red tests/e2e/orders-us3.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
-- [ ] T068 [US3] pnpm red:lint tests/unit/domains/orders/us3/ tests/integration/domains/orders/us3/ tests/e2e/orders-us3.spec.ts を実行し exit 0 確認
+- [X] T060 [US3] AC-1〜AC-9 の Then 節を分解し帰結テーブルを出力
+- [X] T061 [P] [US3] tests/unit/domains/orders/us3/usecase.test.ts を作成 (AC-1〜AC-9)。テスト対象: updateOrderStatus。ステートマシン遷移ルール全パターン（正常遷移5種 + 不正遷移2種）、admin 専用認可
+- [X] T062 [P] [US3] tests/integration/domains/orders/us3/api.test.ts を作成 (AC-1〜AC-9)。UpdateOrderStatusInputSchema/GetOrdersInputSchema のスキーマ検証。ステータスフィルタ検証
+- [X] T063 [US3] tests/e2e/orders-us3.spec.ts を作成 (AC-1〜AC-9)。管理者ナビリンク検証含む
+- [X] T064 [US3] 帰結カバレッジ照合
+- [X] T065 [P] [US3] pnpm test:unit:only tests/unit/domains/orders/us3/ を実行し FAIL 確認
+- [X] T066 [P] [US3] pnpm test:integration:only tests/integration/domains/orders/us3/ を実行し FAIL 確認
+- [X] T067 [US3] pnpm test:e2e:red tests/e2e/orders-us3.spec.ts を Bash の run_in_background: true で実行し完了通知を待つ。FAIL 確認
+- [X] T068 [US3] pnpm red:lint tests/unit/domains/orders/us3/ tests/integration/domains/orders/us3/ tests/e2e/orders-us3.spec.ts を実行し exit 0 確認
 
 ### Green
 
