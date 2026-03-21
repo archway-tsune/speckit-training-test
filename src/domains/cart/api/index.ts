@@ -105,10 +105,49 @@ export async function addToCart(rawInput: unknown, context: CartContext): Promis
   });
 }
 
-export function updateCartItem(_rawInput: unknown, _context: CartContext): Promise<UpdateCartItemOutput> {
-  throw new NotImplementedError('cart', 'updateCartItem');
+export async function updateCartItem(rawInput: unknown, context: CartContext): Promise<UpdateCartItemOutput> {
+  authorize(context.session, 'buyer');
+  const input = validate(UpdateCartItemInputSchema, rawInput);
+
+  const cart = await context.repository.findByUserId(context.session.userId);
+  if (!cart) {
+    throw new NotFoundError('カートが見つかりません');
+  }
+
+  const existingItem = cart.items.find((item) => item.productId === input.productId);
+  if (!existingItem) {
+    throw new CartItemNotFoundError();
+  }
+
+  const product = await context.productFetcher.findById(input.productId);
+  if (!product) {
+    throw new NotFoundError('商品が見つかりません');
+  }
+
+  if (input.quantity > product.stock) {
+    throw new InsufficientStockError('在庫が不足しています');
+  }
+
+  return context.repository.updateItemQuantity(
+    context.session.userId,
+    input.productId,
+    input.quantity,
+  );
 }
 
-export function removeFromCart(_rawInput: unknown, _context: CartContext): Promise<RemoveFromCartOutput> {
-  throw new NotImplementedError('cart', 'removeFromCart');
+export async function removeFromCart(rawInput: unknown, context: CartContext): Promise<RemoveFromCartOutput> {
+  authorize(context.session, 'buyer');
+  const input = validate(RemoveFromCartInputSchema, rawInput);
+
+  const cart = await context.repository.findByUserId(context.session.userId);
+  if (!cart) {
+    throw new NotFoundError('カートが見つかりません');
+  }
+
+  const existingItem = cart.items.find((item) => item.productId === input.productId);
+  if (!existingItem) {
+    throw new CartItemNotFoundError();
+  }
+
+  return context.repository.removeItem(context.session.userId, input.productId);
 }

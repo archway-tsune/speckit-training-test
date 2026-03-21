@@ -1,31 +1,36 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useFetch, DataView, useFormSubmit } from '@/components';
+import { useFetch, DataView } from '@/components';
 import { CartView } from '@/domains/cart/ui';
+import type { Cart } from '@/contracts/cart';
 import { emitCartUpdated } from '@/components';
 
-/** useFetch+DataView+useFormSubmit パターン。カート内容を取得し、数量変更・削除操作を提供する。CartView ドメインコンポーネントに委譲。 */
+/** useFetch+DataView パターン。カート内容を取得し、数量変更・削除操作を提供する。CartView ドメインコンポーネントに委譲。 */
 export default function CartPage() {
   const router = useRouter();
-  const { data: cart, error, isLoading, refetch } = useFetch('/api/cart');
-  const { submit } = useFormSubmit();
+  const { data: cart, error, isLoading, refetch } = useFetch<Cart>('/api/cart');
 
   const handleUpdateQuantity = async (productId: string, quantity: number) => {
-    await submit(`/api/cart/items/${productId}`, {
+    const res = await fetch(`/api/cart/items/${productId}`, {
       method: 'PUT',
-      body: { quantity },
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quantity }),
     });
-    refetch();
-    emitCartUpdated();
+    if (res.ok) {
+      refetch();
+      emitCartUpdated();
+    }
   };
 
   const handleRemove = async (productId: string) => {
-    await submit(`/api/cart/items/${productId}`, {
+    const res = await fetch(`/api/cart/items/${productId}`, {
       method: 'DELETE',
     });
-    refetch();
-    emitCartUpdated();
+    if (res.ok) {
+      refetch();
+      emitCartUpdated();
+    }
   };
 
   return (

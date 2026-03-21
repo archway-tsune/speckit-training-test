@@ -51,8 +51,8 @@ test.describe('カート内容の確認 — US2', () => {
     // (1) 商品名が表示される
     await expect(page.locator('text=ミニマルTシャツ')).toBeVisible({ timeout: 5000 });
 
-    // (2) 単価が表示される (¥4,980)
-    await expect(page.locator('text=¥4,980')).toBeVisible({ timeout: 0 });
+    // (2) 単価が表示される (¥4,980) — qty=1 のため小計・subtotal も同額で複数マッチ
+    await expect(page.locator('text=¥4,980').first()).toBeVisible({ timeout: 0 });
 
     // (3) 数量が表示される
     await expect(page.getByTestId('quantity-value').first()).toHaveText('1', { timeout: 0 });

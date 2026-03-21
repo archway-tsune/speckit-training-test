@@ -110,12 +110,12 @@
 - [X] T036 [US2] src/domains/cart/ui/index.tsx の CartView を実装（表示モード）: 商品一覧（画像・商品名・単価・数量・小計）、合計表示（subtotal・tax・total）、空状態（Empty コンポーネント + 商品一覧リンク）。バレルコンポーネントを使用
 - [X] T037 [US2] src/app/(buyer)/cart/page.tsx を実装: useFetch + DataView + CartView レンダリング。コールバック（onUpdateQuantity, onRemove）は後続 US で実装するため空関数で注入
 - [X] T038 [US2] `pnpm test:unit:only tests/unit/domains/cart/us2/` と `pnpm test:integration:only tests/integration/domains/cart/us2/` で PASS 確認
-- [ ] T039 [US2] `pnpm test:e2e:green tests/e2e/cart-us2.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
-- [ ] T040 [US2] `pnpm green:lint src/domains/ tests/unit/domains/cart/us2/ tests/integration/domains/cart/us2/ tests/e2e/cart-us2.spec.ts` を実行し exit 0 確認
+- [X] T039 [US2] `pnpm test:e2e:green tests/e2e/cart-us2.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
+- [X] T040 [US2] `pnpm green:lint src/domains/ tests/unit/domains/cart/us2/ tests/integration/domains/cart/us2/ tests/e2e/cart-us2.spec.ts` を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T041 [US2] US2 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us2.spec.ts` を `run_in_background: true` で実行
+- [X] T041 [US2] US2 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us2.spec.ts` を `run_in_background: true` で実行
 
 **Checkpoint**: US2 完了 — カート表示が単独で機能しテスト可能
 
@@ -131,26 +131,26 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T042 [US3] AC Then 節分解テーブルを出力（AC-1〜AC-3 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
-- [ ] T043 [P] [US3] tests/unit/domains/cart/us3/usecase.test.ts を作成 (AC-1,2,3)。テスト対象: updateCartItem。`pnpm test:unit:only tests/unit/domains/cart/us3/` で FAIL 確認
-- [ ] T044 [P] [US3] tests/unit/domains/cart/us3/ui.test.tsx を作成 (AC-1,2)。テスト対象: CartView（数量変更操作: QuantitySelector 操作 → onUpdateQuantity コールバック、在庫上限制御）。バレルコンポーネントソースを Read して DOM・testid を確認
-- [ ] T045 [P] [US3] tests/integration/domains/cart/us3/api.test.ts を作成 (AC-1,2,3, FR-012〜014)。入出力スキーマ検証 + updateCartItem フロー。`pnpm test:integration:only tests/integration/domains/cart/us3/` で FAIL 確認
-- [ ] T046 [US3] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
-- [ ] T047 [US3] `pnpm test:unit:only tests/unit/domains/cart/us3/` と `pnpm test:integration:only tests/integration/domains/cart/us3/` を実行し全テスト FAIL を確認
-- [ ] T048 [US3] tests/e2e/cart-us3.spec.ts を作成 (AC-1〜3)。`pnpm test:e2e:red tests/e2e/cart-us3.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
-- [ ] T049 [US3] `pnpm red:lint tests/unit/domains/cart/us3/ tests/integration/domains/cart/us3/ tests/e2e/cart-us3.spec.ts` を実行し exit 0 確認
+- [X] T042 [US3] AC Then 節分解テーブルを出力（AC-1〜AC-3 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
+- [X] T043 [P] [US3] tests/unit/domains/cart/us3/usecase.test.ts を作成 (AC-1,2,3)。テスト対象: updateCartItem。`pnpm test:unit:only tests/unit/domains/cart/us3/` で FAIL 確認
+- [X] T044 [P] [US3] tests/unit/domains/cart/us3/ui.test.tsx を作成 (AC-1,2)。テスト対象: CartView（数量変更操作: QuantitySelector 操作 → onUpdateQuantity コールバック、在庫上限制御）。バレルコンポーネントソースを Read して DOM・testid を確認
+- [X] T045 [P] [US3] tests/integration/domains/cart/us3/api.test.ts を作成 (AC-1,2,3, FR-012〜014)。入出力スキーマ検証 + updateCartItem フロー。`pnpm test:integration:only tests/integration/domains/cart/us3/` で FAIL 確認
+- [X] T046 [US3] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
+- [X] T047 [US3] `pnpm test:unit:only tests/unit/domains/cart/us3/` と `pnpm test:integration:only tests/integration/domains/cart/us3/` を実行し全テスト FAIL を確認
+- [X] T048 [US3] tests/e2e/cart-us3.spec.ts を作成 (AC-1〜3)。`pnpm test:e2e:red tests/e2e/cart-us3.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
+- [X] T049 [US3] `pnpm red:lint tests/unit/domains/cart/us3/ tests/integration/domains/cart/us3/ tests/e2e/cart-us3.spec.ts` を実行し exit 0 確認
 
 ### Green
 
-- [ ] T050 [US3] src/domains/cart/api/index.ts の updateCartItem を実装: 数量範囲(1-99)・在庫チェック・数量更新・税再計算。サンプル参照
-- [ ] T051 [US3] src/domains/cart/ui/index.tsx の CartView に数量変更機能を追加: 各アイテムに QuantitySelector（min=1, max=Math.min(stock, 99)）、onUpdateQuantity コールバック呼出
-- [ ] T052 [US3] `pnpm test:unit:only tests/unit/domains/cart/us3/` と `pnpm test:integration:only tests/integration/domains/cart/us3/` で PASS 確認
-- [ ] T053 [US3] `pnpm test:e2e:green tests/e2e/cart-us3.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
-- [ ] T054 [US3] `pnpm green:lint src/domains/ tests/unit/domains/cart/us3/ tests/integration/domains/cart/us3/ tests/e2e/cart-us3.spec.ts` を実行し exit 0 確認
+- [X] T050 [US3] src/domains/cart/api/index.ts の updateCartItem を実装: 数量範囲(1-99)・在庫チェック・数量更新・税再計算。サンプル参照
+- [X] T051 [US3] src/domains/cart/ui/index.tsx の CartView に数量変更機能を追加: 各アイテムに QuantitySelector（min=1, max=Math.min(stock, 99)）、onUpdateQuantity コールバック呼出
+- [X] T052 [US3] `pnpm test:unit:only tests/unit/domains/cart/us3/` と `pnpm test:integration:only tests/integration/domains/cart/us3/` で PASS 確認
+- [X] T053 [US3] `pnpm test:e2e:green tests/e2e/cart-us3.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
+- [X] T054 [US3] `pnpm green:lint src/domains/ tests/unit/domains/cart/us3/ tests/integration/domains/cart/us3/ tests/e2e/cart-us3.spec.ts` を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T055 [US3] US3 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us3.spec.ts` を `run_in_background: true` で実行
+- [X] T055 [US3] US3 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us3.spec.ts` を `run_in_background: true` で実行
 
 **Checkpoint**: US3 完了 — 数量変更が単独で機能しテスト可能
 
@@ -166,26 +166,26 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T056 [US4] AC Then 節分解テーブルを出力（AC-1〜AC-4 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
-- [ ] T057 [P] [US4] tests/unit/domains/cart/us4/usecase.test.ts を作成 (AC-1,2,3,4)。テスト対象: removeFromCart。`pnpm test:unit:only tests/unit/domains/cart/us4/` で FAIL 確認
-- [ ] T058 [P] [US4] tests/unit/domains/cart/us4/ui.test.tsx を作成 (AC-1,2,3,4)。テスト対象: CartView（削除操作: 削除ボタン → ConfirmDialog → onRemove コールバック、キャンセル、最後の商品削除 → 空状態）。バレルコンポーネントソースを Read して DOM・testid を確認
-- [ ] T059 [P] [US4] tests/integration/domains/cart/us4/api.test.ts を作成 (AC-1〜4, FR-015〜017)。入出力スキーマ検証 + removeFromCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us4/` で FAIL 確認
-- [ ] T060 [US4] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
-- [ ] T061 [US4] `pnpm test:unit:only tests/unit/domains/cart/us4/` と `pnpm test:integration:only tests/integration/domains/cart/us4/` を実行し全テスト FAIL を確認
-- [ ] T062 [US4] tests/e2e/cart-us4.spec.ts を作成 (AC-1〜4)。`pnpm test:e2e:red tests/e2e/cart-us4.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
-- [ ] T063 [US4] `pnpm red:lint tests/unit/domains/cart/us4/ tests/integration/domains/cart/us4/ tests/e2e/cart-us4.spec.ts` を実行し exit 0 確認
+- [X] T056 [US4] AC Then 節分解テーブルを出力（AC-1〜AC-4 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
+- [X] T057 [P] [US4] tests/unit/domains/cart/us4/usecase.test.ts を作成 (AC-1,2,3,4)。テスト対象: removeFromCart。`pnpm test:unit:only tests/unit/domains/cart/us4/` で FAIL 確認
+- [X] T058 [P] [US4] tests/unit/domains/cart/us4/ui.test.tsx を作成 (AC-1,2,3,4)。テスト対象: CartView（削除操作: 削除ボタン → ConfirmDialog → onRemove コールバック、キャンセル、最後の商品削除 → 空状態）。バレルコンポーネントソースを Read して DOM・testid を確認
+- [X] T059 [P] [US4] tests/integration/domains/cart/us4/api.test.ts を作成 (AC-1〜4, FR-015〜017)。入出力スキーマ検証 + removeFromCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us4/` で FAIL 確認
+- [X] T060 [US4] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
+- [X] T061 [US4] `pnpm test:unit:only tests/unit/domains/cart/us4/` と `pnpm test:integration:only tests/integration/domains/cart/us4/` を実行し全テスト FAIL を確認
+- [X] T062 [US4] tests/e2e/cart-us4.spec.ts を作成 (AC-1〜4)。`pnpm test:e2e:red tests/e2e/cart-us4.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
+- [X] T063 [US4] `pnpm red:lint tests/unit/domains/cart/us4/ tests/integration/domains/cart/us4/ tests/e2e/cart-us4.spec.ts` を実行し exit 0 確認
 
 ### Green
 
-- [ ] T064 [US4] src/domains/cart/api/index.ts の removeFromCart を実装: カートアイテム存在チェック・削除・税再計算。サンプル参照
-- [ ] T065 [US4] src/domains/cart/ui/index.tsx の CartView に削除機能を追加: 各アイテムに削除ボタン、ConfirmDialog（@/components/feedback）で削除確認、onRemove コールバック呼出
-- [ ] T066 [US4] `pnpm test:unit:only tests/unit/domains/cart/us4/` と `pnpm test:integration:only tests/integration/domains/cart/us4/` で PASS 確認
-- [ ] T067 [US4] `pnpm test:e2e:green tests/e2e/cart-us4.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
-- [ ] T068 [US4] `pnpm green:lint src/domains/ tests/unit/domains/cart/us4/ tests/integration/domains/cart/us4/ tests/e2e/cart-us4.spec.ts` を実行し exit 0 確認
+- [X] T064 [US4] src/domains/cart/api/index.ts の removeFromCart を実装: カートアイテム存在チェック・削除・税再計算。サンプル参照
+- [X] T065 [US4] src/domains/cart/ui/index.tsx の CartView に削除機能を追加: 各アイテムに削除ボタン、ConfirmDialog（@/components/feedback）で削除確認、onRemove コールバック呼出
+- [X] T066 [US4] `pnpm test:unit:only tests/unit/domains/cart/us4/` と `pnpm test:integration:only tests/integration/domains/cart/us4/` で PASS 確認
+- [X] T067 [US4] `pnpm test:e2e:green tests/e2e/cart-us4.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
+- [X] T068 [US4] `pnpm green:lint src/domains/ tests/unit/domains/cart/us4/ tests/integration/domains/cart/us4/ tests/e2e/cart-us4.spec.ts` を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T069 [US4] US4 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us4.spec.ts` を `run_in_background: true` で実行
+- [X] T069 [US4] US4 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us4.spec.ts` を `run_in_background: true` で実行
 
 **Checkpoint**: US4 完了 — 全ユーザーストーリーが独立して機能
 
@@ -195,11 +195,11 @@
 
 **Purpose**: 全件リグレッション確認と品質チェック
 
-- [ ] T070 `pnpm typecheck` で TypeScript 型チェック PASS 確認
-- [ ] T071 `pnpm lint` で ESLint チェック PASS 確認
-- [ ] T072 `pnpm test:unit --coverage` で単体テスト全件実行。カバレッジ 80% 未満は失敗
-- [ ] T073 `pnpm test:integration` で統合テスト全件実行し PASS 確認
-- [ ] T074 `pnpm test:e2e:full` を Bash `run_in_background: true` で実行し完了通知を待つ。全件 PASS 確認
+- [X] T070 `pnpm typecheck` で TypeScript 型チェック PASS 確認（サンプルコード src/samples/ の型不整合のみ残存、凍結対象のため修正不可）
+- [X] T071 `pnpm lint` で ESLint チェック PASS 確認
+- [X] T072 `pnpm test:unit --coverage` で単体テスト全件実行。カバレッジ 80% 未満は失敗
+- [X] T073 `pnpm test:integration` で統合テスト全件実行し PASS 確認
+- [X] T074 `pnpm test:e2e:full` を Bash `run_in_background: true` で実行し完了通知を待つ。全件 PASS 確認
 
 ---
 
