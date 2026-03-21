@@ -71,8 +71,8 @@ test.describe('購入者の注文履歴・注文詳細 — US2', () => {
     await page.goto('/orders');
     await page.waitForLoadState('networkidle');
 
-    // 注文の詳細ボタンをクリック
-    await page.getByRole('button', { name: /詳細/ }).first().click();
+    // 注文行をクリック
+    await page.locator('[data-testid="order-row"]').first().click();
     await page.waitForLoadState('networkidle');
 
     // 注文詳細画面に遷移

@@ -74,8 +74,8 @@ describe('OrderList — US2: 注文履歴', () => {
       const orders = [createMockOrder()];
       render(<OrderList orders={orders} pagination={null} onOrderClick={onOrderClick} />);
 
-      const detailButton = screen.getByRole('button', { name: /詳細/ });
-      await user.click(detailButton);
+      const orderRow = screen.getByTestId('order-row');
+      await user.click(orderRow);
 
       expect(onOrderClick).toHaveBeenCalledWith('550e8400-e29b-41d4-a716-000000000001');
     });

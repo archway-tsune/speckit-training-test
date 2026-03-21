@@ -112,7 +112,7 @@ test.describe('管理者の注文管理 — US3', () => {
     await page.waitForLoadState('networkidle');
 
     // 注文詳細へ遷移
-    await page.getByRole('button', { name: /詳細/ }).first().click();
+    await page.locator('tr.cursor-pointer').first().click();
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/\/admin\/orders\/[a-f0-9-]+/, { timeout: 5000 });
 
@@ -147,7 +147,7 @@ test.describe('管理者の注文管理 — US3', () => {
     await page.waitForLoadState('networkidle');
 
     // 注文詳細へ遷移
-    await page.getByRole('button', { name: /詳細/ }).first().click();
+    await page.locator('tr.cursor-pointer').first().click();
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/\/admin\/orders\/[a-f0-9-]+/, { timeout: 5000 });
 
