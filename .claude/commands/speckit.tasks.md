@@ -136,9 +136,9 @@ The tasks.md should be immediately executable - each task must be specific enoug
    - 例: 帰結「ページ送りで次の商品を閲覧できる」→ NG: `onPageChange(2)` が呼ばれる → OK: 2ページ目の商品が表示され1ページ目と異なる
    - **帰結カバレッジ照合（Unit・Integration・E2E 全テスト作成後・テスト実行前に必須）**: 照合タスクは E2E テスト作成タスクの**後**に配置すること。E2E 未作成の状態で照合を完了としない。未カバーの帰結はテスト追記してから実行
    - **⚠️ 照合前の必須手順**: テーブル記入前に全テストファイルを Read し `expect()` 文一覧を手元に持つこと。記憶や推測での記入は禁止
-   - **⚠️ カバー判定の厳格基準**: セルに記入できるのは**テストコードに実在する `expect()` の要約のみ**。「既存機能で対応」「間接確認」「コンポーネント側で保証」等はカバーとみなさない（FAIL）。これらの表現が浮かんだ時点でテスト不足と判断する
-   - **⚠️ 全列除外禁止**: 全列が `—` または空欄の帰結は FAIL。少なくとも1列に実際の `expect()` が必要。全テストレベルで不可能な帰結はそもそも AC の分解が不適切
-   - **⚠️ 逆引き検証**: テーブル完成後、各セルについて「この `expect()` はどのファイルの何行目か」を特定できること。特定できないセルは FAIL
+   - **⚠️ セルに書ける内容は3種類のみ**: (1) `expect()` 要約 + ファイル名:行番号、(2) `—（理由）` カバー不可の場合のみ、(3) 空欄（FAIL・テスト追記必要）。それ以外（「間接確認」「既存で対応」「〜に含まれる」等）を書いた時点でテーブル不合格
+   - **⚠️ 判定基準**: 各帰結が少なくとも1列で種類(1)を持つこと。全列が(2)・(3)のみは FAIL
+   - **⚠️ 逆引き検証**: 種類(1)の各セルについて該当ファイルの該当行に `expect()` が実在すること。特定できないセルは FAIL
    - **当該 US のテストのみ作成する。** シェル実行して FAIL を確認（失敗理由は未実装のみ許可）。単体・統合: `tests/unit/domains/<domain>/us<N>/`・`tests/integration/domains/<domain>/us<N>/` に作成。Red: `pnpm test:unit:only tests/unit/domains/対象/us<N>/`・`pnpm test:integration:only tests/integration/domains/対象/us<N>/`（`--bail` 禁止。全テストの失敗を確認すること）。E2E: `tests/e2e/<domain>-us<N>.spec.ts`（例: `catalog-browse-us1.spec.ts`）に作成。ファイル指定で実行（Red: `pnpm test:e2e:red tests/e2e/<domain>-us<N>.spec.ts`、Green: `pnpm test:e2e:green tests/e2e/<domain>-us<N>.spec.ts`）。**E2E 記述パターン**: `page.goto` 直後に `await page.waitForLoadState('networkidle')`、直後の DOM アサーションは `{ timeout: 0 }` で即判定。click 後 URL 遷移・action 後 DOM 変化は `{ timeout: 5000 }`。React 中間遷移状態は `waitForLoadState` 不使用・`{ timeout: 5000 }`。サンプル（`src/samples/tests/e2e/`）を参照。**バレルコンポーネント使用時はソースを Read して DOM・testid を確認してからテストを書くこと（想定禁止）。** **⚠️ E2E ナビリンク検証（必須）**: 新規トップレベルページを持つドメインの E2E テストには、ヘッダーナビゲーションに当該ページへのリンクが存在することを検証するアサーションを必ず含めること。
 2. **Green（最小実装）**: テストを実装に合わせて緩めることは禁止。仕様・AC に照らしてテスト自体が誤っている場合は修正する。実装コードで全テスト（単体・統合・E2E）を PASS させる。シェル実行して PASS を確認。E2E はファイル指定で実行
 3. **Refactor（改善）**: 当該ストーリーで変更したコードのみリファクタリング → 全テスト（単体・統合・E2E）をシェル実行して PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/<domain>-us<N>.spec.ts`。全件テスト実行は Final Phase のみ
