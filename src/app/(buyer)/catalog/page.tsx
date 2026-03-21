@@ -3,7 +3,7 @@
  *  searchParams の page/keyword でページネーション・検索に対応。
  */
 import { getProducts } from '@/domains/catalog/api';
-import { productRepository } from '@/infrastructure/repositories/product';
+import { productReadRepository } from '@/infrastructure/repositories/product';
 import { getServerSession, createGuestSession } from '@/infrastructure/auth/session';
 import { CatalogView } from './CatalogView';
 
@@ -17,7 +17,7 @@ export default async function CatalogPage({
   const session = await getServerSession();
   const context = {
     session: session ?? createGuestSession(),
-    repository: productRepository,
+    repository: productReadRepository,
   };
 
   const data = await getProducts({ page, limit: 12, keyword }, context);

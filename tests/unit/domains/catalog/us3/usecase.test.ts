@@ -1,15 +1,12 @@
 /** US3: 商品検索 — getProducts(keyword) ユースケース単体テスト */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ProductRepository, Product } from '@/contracts/catalog';
+import type { ProductReadRepository, Product } from '@/contracts/catalog';
 import { getProducts, type CatalogContext } from '@/domains/catalog/api';
 
-function createMockRepository(): ProductRepository {
+function createMockRepository(): ProductReadRepository {
   return {
     findAll: vi.fn(),
     findById: vi.fn(),
-    create: vi.fn(),
-    update: vi.fn(),
-    delete: vi.fn(),
     count: vi.fn(),
   };
 }
@@ -34,7 +31,7 @@ function createMockProduct(overrides: Partial<Product> = {}): Product {
 }
 
 describe('getProducts(keyword) — US3: 商品検索', () => {
-  let repository: ProductRepository;
+  let repository: ProductReadRepository;
   let context: CatalogContext;
 
   beforeEach(() => {
