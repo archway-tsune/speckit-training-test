@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useFetch, DataView } from '@/components';
+import { useFetch, DataView, Button } from '@/components';
 import { CartView } from '@/domains/cart/ui';
 import type { Cart } from '@/contracts/cart';
 import { emitCartUpdated } from '@/components';
@@ -46,11 +46,20 @@ export default function CartPage() {
         emptyOnAction={() => router.push('/catalog')}
       >
         {(cartData) => (
-          <CartView
-            cart={cartData}
-            onUpdateQuantity={handleUpdateQuantity}
-            onRemove={handleRemove}
-          />
+          <>
+            <CartView
+              cart={cartData}
+              onUpdateQuantity={handleUpdateQuantity}
+              onRemove={handleRemove}
+            />
+            {cartData.items.length > 0 && (
+              <div className="mx-auto max-w-4xl mt-4 text-right">
+                <Button variant="primary" onClick={() => router.push('/checkout')}>
+                  注文手続きへ
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </DataView>
     </div>

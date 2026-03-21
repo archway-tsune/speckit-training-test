@@ -36,7 +36,12 @@ export const OrderSchema = z.object({
   id: z.string().uuid(),
   userId: z.string().uuid(),
   items: z.array(OrderItemSchema).min(1),
-  totalAmount: z.number().int().min(0),
+  /** 税抜小計 */
+  subtotal: z.number().int().min(0),
+  /** 消費税（10%、端数切り捨て） */
+  tax: z.number().int().min(0),
+  /** 税込合計（subtotal + tax） */
+  total: z.number().int().min(0),
   status: OrderStatusSchema,
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
