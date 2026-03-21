@@ -5,35 +5,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { addToCart } from '@/domains/cart/api';
 import { cartRepository, productFetcher } from '@/infrastructure/repositories/cart';
 import { getServerSession } from '@/infrastructure/auth/session';
-import { success, error } from '@/foundation/errors/response';
-import { ErrorCode } from '@/foundation/errors/types';
-import { handleError } from '@/foundation/errors/handler';
-import { logger } from '@/foundation/logging/logger';
+import { success } from '@/foundation/errors/response';
+import { createRouteHandler } from '@/templates/api/route-handler';
+import type { Session } from '@/foundation/auth/session';
+
+const { handler } = createRouteHandler<Session>({ getSession: getServerSession });
 
 export async function POST(request: NextRequest) {
-  try {
-    const session = await getServerSession();
-    if (!session) {
-      return NextResponse.json(
-        error(ErrorCode.UNAUTHORIZED, 'ログインが必要です'),
-        { status: 401 }
-      );
-    }
-
-    const body = await request.json();
+  return handler(request, async (req, ctx) => {
+    const body = await req.json();
     const result = await addToCart(body, {
-      session,
+      session: ctx.session,
       repository: cartRepository,
       productFetcher,
     });
 
     return NextResponse.json(success(result), { status: 201 });
-  } catch (err) {
-    const result = handleError(err);
-    logger.error('POST /api/cart/items error:', err instanceof Error ? err : undefined);
-    return NextResponse.json(
-      error(result.code, result.message, result.fieldErrors),
-      { status: result.httpStatus }
-    );
-  }
+  });
 }

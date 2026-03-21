@@ -15,8 +15,8 @@
 
 **Purpose**: プロジェクト初期化と依存関係の準備
 
-- [ ] T001 `pnpm install` で依存関係をインストール
-- [ ] T002 `pnpm exec playwright install --with-deps chromium` で Playwright ブラウザをインストール
+- [X] T001 `pnpm install` で依存関係をインストール
+- [X] T002 `pnpm exec playwright install --with-deps chromium` で Playwright ブラウザをインストール
 
 ---
 
@@ -26,8 +26,8 @@
 
 **⚠️ CRITICAL**: このフェーズが完了するまでユーザーストーリーの作業を開始不可
 
-- [ ] T003 src/contracts/cart.ts を更新: CartItemSchema に `stock` 追加、CartSchema に `tax`・`total` 追加、UpdateCartItemInputSchema に `max(99)` 追加、ProductFetcher に `stock` 追加。contracts/cart-changes.md 参照
-- [ ] T004 src/infrastructure/repositories/cart.ts を更新: `calculateCart` に `tax`（`Math.floor(subtotal * 0.1)`）・`total`（`subtotal + tax`）計算追加、`addItem` の CartItem に `stock` 含める、`productFetcher.findById` 返却に `stock` 追加
+- [X] T003 src/contracts/cart.ts を更新: CartItemSchema に `stock` 追加、CartSchema に `tax`・`total` 追加、UpdateCartItemInputSchema に `max(99)` 追加、ProductFetcher に `stock` 追加。contracts/cart-changes.md 参照
+- [X] T004 src/infrastructure/repositories/cart.ts を更新: `calculateCart` に `tax`（`Math.floor(subtotal * 0.1)`）・`total`（`subtotal + tax`）計算追加、`addItem` の CartItem に `stock` 含める、`productFetcher.findById` 返却に `stock` 追加
 
 **Checkpoint**: 契約・インフラ基盤完了 — スキャフォールディング開始可能
 
@@ -37,15 +37,15 @@
 
 **Purpose**: plan.md のプロジェクト構造に基づき全ストーリー分のスタブを一括生成
 
-- [ ] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。`src/app/(samples)/sample/api/` 配下の対応サンプル Route（cart 関連）を Read し `createRouteHandler()` パターンを把握。フック（useFetch, useFormSubmit）のソースも Read。サンプル CartView を Read し使用例を把握
-- [ ] T006 src/app/api/cart/route.ts を `createRouteHandler()` パターンで書き換え（手書き try-catch 禁止。T005 のサンプルに従う）
-- [ ] T007 src/app/api/cart/items/route.ts を `createRouteHandler()` パターンで書き換え
-- [ ] T008 src/app/api/cart/items/[productId]/route.ts を `createRouteHandler()` パターンで書き換え
-- [ ] T009 src/domains/cart/api/index.ts のスタブ更新: 先頭に `// @see barrel:` コメント付与（バレルの全エクスポートを実行時に Read 結果から列挙）。各関数は `throw new NotImplementedError()` を維持
-- [ ] T010 src/domains/cart/ui/index.tsx のスタブ更新: 先頭に `// @see barrel:` コメント付与。CartView は `throw new NotImplementedError('cart-ui', 'CartView')` に変更（JSX 返却禁止）。Props 型は `@/contracts/cart` の Cart 型から導出
-- [ ] T011 src/app/(buyer)/cart/page.tsx を `useFetch` + `DataView` + コールバック注入パターンに更新（コンテナラッパー維持）
-- [ ] T012 src/app/(buyer)/nav.ts の `buyerNavLinks` に `{ href: '/cart', label: 'カート' }` を追加
-- [ ] T013 `pnpm scaffold:lint` を実行し exit 0 を確認。失敗時はエラーメッセージに従い修正して再実行
+- [X] T005 前準備: `.specify/architecture.md` を Read し Barrel Exports・Test IDs・Hooks・Seed Data・Pages・Domain UI Mapping・Custom Events・Auth Matrix・Contracts を把握。`src/app/(samples)/sample/api/` 配下の対応サンプル Route（cart 関連）を Read し `createRouteHandler()` パターンを把握。フック（useFetch, useFormSubmit）のソースも Read。サンプル CartView を Read し使用例を把握
+- [X] T006 src/app/api/cart/route.ts を `createRouteHandler()` パターンで書き換え（手書き try-catch 禁止。T005 のサンプルに従う）
+- [X] T007 src/app/api/cart/items/route.ts を `createRouteHandler()` パターンで書き換え
+- [X] T008 src/app/api/cart/items/[productId]/route.ts を `createRouteHandler()` パターンで書き換え
+- [X] T009 src/domains/cart/api/index.ts のスタブ更新: 先頭に `// @see barrel:` コメント付与（バレルの全エクスポートを実行時に Read 結果から列挙）。各関数は `throw new NotImplementedError()` を維持
+- [X] T010 src/domains/cart/ui/index.tsx のスタブ更新: 先頭に `// @see barrel:` コメント付与。CartView は `throw new NotImplementedError('cart-ui', 'CartView')` に変更（JSX 返却禁止）。Props 型は `@/contracts/cart` の Cart 型から導出
+- [X] T011 src/app/(buyer)/cart/page.tsx を `useFetch` + `DataView` + コールバック注入パターンに更新（コンテナラッパー維持）
+- [X] T012 src/app/(buyer)/nav.ts の `buyerNavLinks` に `{ href: '/cart', label: 'カート' }` を追加
+- [X] T013 `pnpm scaffold:lint` を実行し exit 0 を確認。失敗時はエラーメッセージに従い修正して再実行
 
 **Checkpoint**: スキャフォールド完了 — Red テスト作成開始可能
 
@@ -61,25 +61,25 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T014 [US1] AC Then 節分解テーブルを出力（AC-1〜AC-6 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
-- [ ] T015 [P] [US1] tests/unit/domains/cart/us1/usecase.test.ts を作成 (AC-1,2,3)。テスト対象: addToCart。`pnpm test:unit:only tests/unit/domains/cart/us1/` で FAIL 確認
-- [ ] T016 [P] [US1] tests/integration/domains/cart/us1/api.test.ts を作成 (AC-1,2,3, FR-001〜008)。入出力スキーマ検証 + addToCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us1/` で FAIL 確認
-- [ ] T017 [US1] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結が少なくとも1テストレベルでカバーされていることを確認
-- [ ] T018 [US1] `pnpm test:unit:only tests/unit/domains/cart/us1/` と `pnpm test:integration:only tests/integration/domains/cart/us1/` を実行し全テスト FAIL を確認
-- [ ] T019 [US1] tests/e2e/cart-us1.spec.ts を作成 (AC-1〜6)。ヘッダーナビにカートリンク存在を検証するアサーション必須。`pnpm test:e2e:red tests/e2e/cart-us1.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
-- [ ] T020 [US1] `pnpm red:lint tests/unit/domains/cart/us1/ tests/integration/domains/cart/us1/ tests/e2e/cart-us1.spec.ts` を実行し exit 0 確認
+- [X] T014 [US1] AC Then 節分解テーブルを出力（AC-1〜AC-6 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
+- [X] T015 [P] [US1] tests/unit/domains/cart/us1/usecase.test.ts を作成 (AC-1,2,3)。テスト対象: addToCart。`pnpm test:unit:only tests/unit/domains/cart/us1/` で FAIL 確認
+- [X] T016 [P] [US1] tests/integration/domains/cart/us1/api.test.ts を作成 (AC-1,2,3, FR-001〜008)。入出力スキーマ検証 + addToCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us1/` で FAIL 確認
+- [X] T017 [US1] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結が少なくとも1テストレベルでカバーされていることを確認
+- [X] T018 [US1] `pnpm test:unit:only tests/unit/domains/cart/us1/` と `pnpm test:integration:only tests/integration/domains/cart/us1/` を実行し全テスト FAIL を確認
+- [X] T019 [US1] tests/e2e/cart-us1.spec.ts を作成 (AC-1〜6)。ヘッダーナビにカートリンク存在を検証するアサーション必須。`pnpm test:e2e:red tests/e2e/cart-us1.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
+- [X] T020 [US1] `pnpm red:lint tests/unit/domains/cart/us1/ tests/integration/domains/cart/us1/ tests/e2e/cart-us1.spec.ts` を実行し exit 0 確認
 
 ### Green
 
-- [ ] T021 [US1] src/domains/cart/api/index.ts の addToCart を実装: 商品存在・公開状態・在庫チェック、同一商品数量増加、税計算。サンプル参照
-- [ ] T022 [US1] src/app/(buyer)/catalog/[id]/page.tsx を更新: useToast で成功通知、emitCartUpdated() でカートアイコン更新、在庫不足エラーハンドリング、useFormSubmit で二重送信防止、401 時 callbackUrl 付きリダイレクト
-- [ ] T023 [US1] `pnpm test:unit:only tests/unit/domains/cart/us1/` と `pnpm test:integration:only tests/integration/domains/cart/us1/` で PASS 確認
-- [ ] T024 [US1] `pnpm test:e2e:green tests/e2e/cart-us1.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
-- [ ] T025 [US1] `pnpm green:lint src/domains/ tests/unit/domains/cart/us1/ tests/integration/domains/cart/us1/ tests/e2e/cart-us1.spec.ts` を実行し exit 0 確認
+- [X] T021 [US1] src/domains/cart/api/index.ts の addToCart を実装: 商品存在・公開状態・在庫チェック、同一商品数量増加、税計算。サンプル参照
+- [X] T022 [US1] src/app/(buyer)/catalog/[id]/page.tsx を更新: useToast で成功通知、emitCartUpdated() でカートアイコン更新、在庫不足エラーハンドリング、useFormSubmit で二重送信防止、401 時 callbackUrl 付きリダイレクト
+- [X] T023 [US1] `pnpm test:unit:only tests/unit/domains/cart/us1/` と `pnpm test:integration:only tests/integration/domains/cart/us1/` で PASS 確認
+- [X] T024 [US1] `pnpm test:e2e:green tests/e2e/cart-us1.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
+- [X] T025 [US1] `pnpm green:lint src/domains/ tests/unit/domains/cart/us1/ tests/integration/domains/cart/us1/ tests/e2e/cart-us1.spec.ts` を実行し exit 0 確認
 
 ### Refactor
 
-- [ ] T026 [US1] US1 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us1.spec.ts` を `run_in_background: true` で実行
+- [X] T026 [US1] US1 で変更した全ファイルを Read しレビュー。リファクタリング実施後、変更があれば全テスト（単体・統合・E2E）を実行し PASS 確認。E2E: `pnpm test:e2e:green tests/e2e/cart-us1.spec.ts` を `run_in_background: true` で実行
 
 **Checkpoint**: US1 完了 — カート追加が単独で機能しテスト可能
 
@@ -95,21 +95,21 @@
 
 ⚠️ 禁止: 引数なし toThrow(), 条件付きアサーション(if→expect), it.todo/skip, テスト名「未実装」
 
-- [ ] T027 [US2] AC Then 節分解テーブルを出力（AC-1〜AC-3 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
-- [ ] T028 [P] [US2] tests/unit/domains/cart/us2/usecase.test.ts を作成 (AC-1,2)。テスト対象: getCart。`pnpm test:unit:only tests/unit/domains/cart/us2/` で FAIL 確認
-- [ ] T029 [P] [US2] tests/unit/domains/cart/us2/ui.test.tsx を作成 (AC-1,2,3)。テスト対象: CartView（表示モード: 商品一覧・合計・空状態）。バレルコンポーネントソースを Read して DOM・testid を確認してからテストを書くこと
-- [ ] T030 [P] [US2] tests/integration/domains/cart/us2/api.test.ts を作成 (AC-1,2, FR-009〜011)。入出力スキーマ検証 + getCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us2/` で FAIL 確認
-- [ ] T031 [US2] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
-- [ ] T032 [US2] `pnpm test:unit:only tests/unit/domains/cart/us2/` と `pnpm test:integration:only tests/integration/domains/cart/us2/` を実行し全テスト FAIL を確認
-- [ ] T033 [US2] tests/e2e/cart-us2.spec.ts を作成 (AC-1〜3)。ヘッダーナビにカートリンク存在を検証するアサーション必須。`pnpm test:e2e:red tests/e2e/cart-us2.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
-- [ ] T034 [US2] `pnpm red:lint tests/unit/domains/cart/us2/ tests/integration/domains/cart/us2/ tests/e2e/cart-us2.spec.ts` を実行し exit 0 確認
+- [X] T027 [US2] AC Then 節分解テーブルを出力（AC-1〜AC-3 の全 Then 節を帰結に分解し、アサーション対象を対応付ける）
+- [X] T028 [P] [US2] tests/unit/domains/cart/us2/usecase.test.ts を作成 (AC-1,2)。テスト対象: getCart。`pnpm test:unit:only tests/unit/domains/cart/us2/` で FAIL 確認
+- [X] T029 [P] [US2] tests/unit/domains/cart/us2/ui.test.tsx を作成 (AC-1,2,3)。テスト対象: CartView（表示モード: 商品一覧・合計・空状態）。バレルコンポーネントソースを Read して DOM・testid を確認してからテストを書くこと
+- [X] T030 [P] [US2] tests/integration/domains/cart/us2/api.test.ts を作成 (AC-1,2, FR-009〜011)。入出力スキーマ検証 + getCart フロー。`pnpm test:integration:only tests/integration/domains/cart/us2/` で FAIL 確認
+- [X] T031 [US2] 帰結カバレッジ照合: Then 節分解テーブルの各帰結 × Unit/Integration/E2E のアサーション内容を記入し、全帰結カバー確認
+- [X] T032 [US2] `pnpm test:unit:only tests/unit/domains/cart/us2/` と `pnpm test:integration:only tests/integration/domains/cart/us2/` を実行し全テスト FAIL を確認
+- [X] T033 [US2] tests/e2e/cart-us2.spec.ts を作成 (AC-1〜3)。ヘッダーナビにカートリンク存在を検証するアサーション必須。`pnpm test:e2e:red tests/e2e/cart-us2.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。FAIL 確認
+- [X] T034 [US2] `pnpm red:lint tests/unit/domains/cart/us2/ tests/integration/domains/cart/us2/ tests/e2e/cart-us2.spec.ts` を実行し exit 0 確認
 
 ### Green
 
-- [ ] T035 [US2] src/domains/cart/api/index.ts の getCart を実装: カート取得、各アイテムの stock を ProductFetcher で最新化、税計算。サンプル参照
-- [ ] T036 [US2] src/domains/cart/ui/index.tsx の CartView を実装（表示モード）: 商品一覧（画像・商品名・単価・数量・小計）、合計表示（subtotal・tax・total）、空状態（Empty コンポーネント + 商品一覧リンク）。バレルコンポーネントを使用
-- [ ] T037 [US2] src/app/(buyer)/cart/page.tsx を実装: useFetch + DataView + CartView レンダリング。コールバック（onUpdateQuantity, onRemove）は後続 US で実装するため空関数で注入
-- [ ] T038 [US2] `pnpm test:unit:only tests/unit/domains/cart/us2/` と `pnpm test:integration:only tests/integration/domains/cart/us2/` で PASS 確認
+- [X] T035 [US2] src/domains/cart/api/index.ts の getCart を実装: カート取得、各アイテムの stock を ProductFetcher で最新化、税計算。サンプル参照
+- [X] T036 [US2] src/domains/cart/ui/index.tsx の CartView を実装（表示モード）: 商品一覧（画像・商品名・単価・数量・小計）、合計表示（subtotal・tax・total）、空状態（Empty コンポーネント + 商品一覧リンク）。バレルコンポーネントを使用
+- [X] T037 [US2] src/app/(buyer)/cart/page.tsx を実装: useFetch + DataView + CartView レンダリング。コールバック（onUpdateQuantity, onRemove）は後続 US で実装するため空関数で注入
+- [X] T038 [US2] `pnpm test:unit:only tests/unit/domains/cart/us2/` と `pnpm test:integration:only tests/integration/domains/cart/us2/` で PASS 確認
 - [ ] T039 [US2] `pnpm test:e2e:green tests/e2e/cart-us2.spec.ts` を Bash `run_in_background: true` で実行し完了通知を待つ。PASS 確認
 - [ ] T040 [US2] `pnpm green:lint src/domains/ tests/unit/domains/cart/us2/ tests/integration/domains/cart/us2/ tests/e2e/cart-us2.spec.ts` を実行し exit 0 確認
 
