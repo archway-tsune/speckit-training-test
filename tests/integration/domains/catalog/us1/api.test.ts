@@ -3,18 +3,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   GetProductsInputSchema,
   GetProductsOutputSchema,
-  type ProductRepository,
+  type ProductReadRepository,
   type Product,
 } from '@/contracts/catalog';
 import { getProducts, type CatalogContext } from '@/domains/catalog/api';
 
-function createMockRepository(): ProductRepository {
+function createMockRepository(): ProductReadRepository {
   return {
     findAll: vi.fn(),
     findById: vi.fn(),
-    create: vi.fn(),
-    update: vi.fn(),
-    delete: vi.fn(),
     count: vi.fn(),
   };
 }
@@ -39,7 +36,7 @@ function createMockProduct(overrides: Partial<Product> = {}): Product {
 }
 
 describe('Catalog API 統合テスト — US1: 商品一覧表示', () => {
-  let repository: ProductRepository;
+  let repository: ProductReadRepository;
   let context: CatalogContext;
 
   beforeEach(() => {

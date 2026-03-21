@@ -7,7 +7,7 @@
  */
 import type { Cart, CartItem } from '@/contracts/cart';
 import type { CartRepository, ProductFetcher } from '@/contracts/cart';
-import { productRepository } from './product';
+import { productReadRepository } from './product';
 import { generateId } from '@/infrastructure/id';
 import { createStore } from '@/infrastructure/store';
 
@@ -118,7 +118,7 @@ export const cartRepository: CartRepository = {
 
 export const productFetcher: ProductFetcher = {
   async findById(productId) {
-    const product = await productRepository.findById(productId);
+    const product = await productReadRepository.findById(productId);
     if (!product) return null;
     return {
       id: product.id,

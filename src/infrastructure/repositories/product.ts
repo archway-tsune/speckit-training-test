@@ -6,7 +6,8 @@
  * グローバル変数を使用してデータを保持しています。
  */
 import type { Product } from '@/contracts/catalog';
-import type { ProductRepository } from '@/contracts/catalog';
+import type { ProductReadRepository } from '@/contracts/catalog';
+import type { ProductWriteRepository } from '@/contracts/product';
 import { generateId } from '@/infrastructure/id';
 import { createStore } from '@/infrastructure/store';
 
@@ -23,8 +24,8 @@ export const PRODUCTS: Product[] = [
     imageUrl: 'https://picsum.photos/seed/test/400/400',
     stock: 10,
     status: 'published',
-    createdAt: new Date('2024-01-01'),
-    updatedAt: new Date('2024-01-01'),
+    createdAt: new Date('2024-12-31'),
+    updatedAt: new Date('2024-12-31'),
   },
   {
     id: '550e8400-e29b-41d4-a716-446655440001',
@@ -191,6 +192,72 @@ export const PRODUCTS: Product[] = [
     createdAt: new Date('2024-01-15'),
     updatedAt: new Date('2024-01-15'),
   },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440016',
+    name: 'ボーダーカットソー',
+    price: 5980,
+    description: 'フレンチボーダー柄のカットソー。カジュアルな着こなしに欠かせない一枚。',
+    imageUrl: 'https://picsum.photos/seed/border/400/400',
+    stock: 20,
+    status: 'published',
+    createdAt: new Date('2024-01-16'),
+    updatedAt: new Date('2024-01-16'),
+  },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440017',
+    name: 'チノパンツ',
+    price: 8800,
+    description: 'ストレッチ素材のチノパンツ。オフィスカジュアルにも最適です。',
+    imageUrl: 'https://picsum.photos/seed/chino/400/400',
+    stock: 14,
+    status: 'published',
+    createdAt: new Date('2024-01-17'),
+    updatedAt: new Date('2024-01-17'),
+  },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440018',
+    name: 'スウェットパーカー',
+    price: 7800,
+    description: '裏起毛のスウェットパーカー。リラックスタイムのお供に。',
+    imageUrl: 'https://picsum.photos/seed/hoodie/400/400',
+    stock: 16,
+    status: 'published',
+    createdAt: new Date('2024-01-18'),
+    updatedAt: new Date('2024-01-18'),
+  },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440019',
+    name: 'ポロシャツ',
+    price: 6500,
+    description: '鹿の子素材のポロシャツ。ビジネスカジュアルからスポーツまで幅広く活躍。',
+    imageUrl: 'https://picsum.photos/seed/polo/400/400',
+    stock: 25,
+    status: 'draft',
+    createdAt: new Date('2024-01-19'),
+    updatedAt: new Date('2024-01-19'),
+  },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440020',
+    name: 'コーデュロイジャケット',
+    price: 18800,
+    description: '太畝コーデュロイのジャケット。秋冬の羽織りに最適な一着。',
+    imageUrl: 'https://picsum.photos/seed/corduroy/400/400',
+    stock: 6,
+    status: 'published',
+    createdAt: new Date('2024-01-20'),
+    updatedAt: new Date('2024-01-20'),
+  },
+  {
+    id: '550e8400-e29b-41d4-a716-446655440021',
+    name: 'ウールキャップ',
+    price: 3800,
+    description: 'メリノウール混のニットキャップ。冬のコーディネートのアクセントに。',
+    imageUrl: 'https://picsum.photos/seed/cap/400/400',
+    stock: 40,
+    status: 'archived',
+    createdAt: new Date('2024-01-21'),
+    updatedAt: new Date('2024-01-21'),
+  },
 ];
 
 // インメモリストア（HMR 対応: createStore で globalThis に保持）
@@ -198,7 +265,7 @@ const products = createStore<Product>('products', () =>
   new Map(PRODUCTS.map((p) => [p.id, p]))
 );
 
-export const productRepository: ProductRepository = {
+export const productReadRepository: ProductReadRepository = {
   async findAll(params) {
     let items = Array.from(products.values());
 
@@ -224,6 +291,24 @@ export const productRepository: ProductRepository = {
     return products.get(id) || null;
   },
 
+  async count(status, keyword) {
+    let items = Array.from(products.values());
+    if (status) {
+      items = items.filter((p) => p.status === status);
+    }
+    if (keyword) {
+      const kw = keyword.toLowerCase();
+      items = items.filter(
+        (p) =>
+          p.name.toLowerCase().includes(kw) ||
+          (p.description && p.description.toLowerCase().includes(kw))
+      );
+    }
+    return items.length;
+  },
+};
+
+export const productWriteRepository: ProductWriteRepository = {
   async create(data) {
     const now = new Date();
     const product: Product = {
@@ -260,22 +345,6 @@ export const productRepository: ProductRepository = {
 
   async delete(id) {
     products.delete(id);
-  },
-
-  async count(status, keyword) {
-    let items = Array.from(products.values());
-    if (status) {
-      items = items.filter((p) => p.status === status);
-    }
-    if (keyword) {
-      const kw = keyword.toLowerCase();
-      items = items.filter(
-        (p) =>
-          p.name.toLowerCase().includes(kw) ||
-          (p.description && p.description.toLowerCase().includes(kw))
-      );
-    }
-    return items.length;
   },
 };
 

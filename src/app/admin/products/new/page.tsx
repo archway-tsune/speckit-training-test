@@ -1,11 +1,37 @@
-/** useFormSubmit パターン。フォーム送信で新規商品を登録する。現在はドメイン未実装スタブ。 */
+'use client';
+/** NewProductPage - 商品登録ページ */
+import { useRouter } from 'next/navigation';
+import { useFormSubmit } from '@/components/hooks/useFormSubmit';
+import { AdminProductForm } from '@/domains/product/ui';
+
 export default function NewProductPage() {
+  const router = useRouter();
+  const { isSubmitting, error, submit } = useFormSubmit();
+
+  const handleSubmit = (data: { name: string; price: number; description?: string; imageUrl?: string; stock?: number }) => {
+    submit(async () => {
+      const res = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (result.success) {
+        router.push('/admin/products');
+      } else {
+        throw new Error(result.error?.message || '商品の登録に失敗しました');
+      }
+    });
+  };
+
   return (
-    <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-base-900">商品登録</h1>
-        <p className="mt-4 text-base-900/60">ドメイン未実装</p>
-      </div>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <AdminProductForm
+        onSubmit={handleSubmit}
+        onCancel={() => router.push('/admin/products')}
+        isSubmitting={isSubmitting}
+        error={error}
+      />
     </div>
   );
 }

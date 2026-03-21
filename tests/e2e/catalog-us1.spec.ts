@@ -39,8 +39,8 @@ test.describe('商品一覧表示 — US1', () => {
     // 次へクリック
     await page.getByTestId('pagination-next').click();
     await page.waitForLoadState('networkidle');
-    // 2ページ目: 残り3件が表示される（published 15件 - 1ページ目 12件 = 3件）
-    await expect(page.locator('[data-testid="product-card"]')).toHaveCount(3, { timeout: 5000 });
+    // 2ページ目: 残り7件が表示される（published 19件 - 1ページ目 12件 = 7件）
+    await expect(page.locator('[data-testid="product-card"]')).toHaveCount(7, { timeout: 5000 });
   });
 
   test('AC-4: 在庫切れ商品に「在庫切れ」バッジが表示される', async ({ page }) => {
