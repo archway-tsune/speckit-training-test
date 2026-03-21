@@ -14,10 +14,12 @@ import { createStore } from '@/infrastructure/store';
 // インメモリストア（userId -> Cart、HMR 対応: createStore で globalThis に保持）
 const carts = createStore<Cart>('carts');
 
-function calculateCart(items: CartItem[]): { subtotal: number; itemCount: number } {
+function calculateCart(items: CartItem[]): { subtotal: number; tax: number; total: number; itemCount: number } {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const tax = Math.floor(subtotal * 0.1);
+  const total = subtotal + tax;
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  return { subtotal, itemCount };
+  return { subtotal, tax, total, itemCount };
 }
 
 export const cartRepository: CartRepository = {
@@ -32,6 +34,8 @@ export const cartRepository: CartRepository = {
       userId,
       items: [],
       subtotal: 0,
+      tax: 0,
+      total: 0,
       itemCount: 0,
       createdAt: now,
       updatedAt: now,
@@ -57,8 +61,10 @@ export const cartRepository: CartRepository = {
       });
     }
 
-    const { subtotal, itemCount } = calculateCart(cart.items);
+    const { subtotal, tax, total, itemCount } = calculateCart(cart.items);
     cart.subtotal = subtotal;
+    cart.tax = tax;
+    cart.total = total;
     cart.itemCount = itemCount;
     cart.updatedAt = new Date();
 
@@ -79,8 +85,10 @@ export const cartRepository: CartRepository = {
 
     item.quantity = quantity;
 
-    const { subtotal, itemCount } = calculateCart(cart.items);
+    const { subtotal, tax, total, itemCount } = calculateCart(cart.items);
     cart.subtotal = subtotal;
+    cart.tax = tax;
+    cart.total = total;
     cart.itemCount = itemCount;
     cart.updatedAt = new Date();
 
@@ -96,8 +104,10 @@ export const cartRepository: CartRepository = {
 
     cart.items = cart.items.filter((i) => i.productId !== productId);
 
-    const { subtotal, itemCount } = calculateCart(cart.items);
+    const { subtotal, tax, total, itemCount } = calculateCart(cart.items);
     cart.subtotal = subtotal;
+    cart.tax = tax;
+    cart.total = total;
     cart.itemCount = itemCount;
     cart.updatedAt = new Date();
 
@@ -115,6 +125,7 @@ export const productFetcher: ProductFetcher = {
       name: product.name,
       price: product.price,
       imageUrl: product.imageUrl,
+      stock: product.stock,
     };
   },
 };
@@ -125,6 +136,8 @@ export function clearCart(userId: string): void {
   if (cart) {
     cart.items = [];
     cart.subtotal = 0;
+    cart.tax = 0;
+    cart.total = 0;
     cart.itemCount = 0;
     cart.updatedAt = new Date();
   }

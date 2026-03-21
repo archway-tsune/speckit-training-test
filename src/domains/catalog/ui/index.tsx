@@ -90,9 +90,10 @@ export interface ProductDetailProps {
   product?: Product;
   onAddToCart?: (productId: string) => void;
   onBack?: () => void;
+  isAddingToCart?: boolean;
 }
 
-export function ProductDetail({ product, onAddToCart, onBack }: ProductDetailProps) {
+export function ProductDetail({ product, onAddToCart, onBack, isAddingToCart }: ProductDetailProps) {
   if (!product) {
     return <Empty message="商品が見つかりません" />;
   }
@@ -124,7 +125,7 @@ export function ProductDetail({ product, onAddToCart, onBack }: ProductDetailPro
             <Button
               className="mt-8 w-full py-3 text-base"
               onClick={() => onAddToCart(product.id)}
-              disabled={product.stock === 0}
+              disabled={product.stock === 0 || isAddingToCart}
             >
               カートに追加
             </Button>
