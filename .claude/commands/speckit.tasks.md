@@ -188,7 +188,7 @@ Each user story phase MUST have sub-sections: `### Red`, `### Green`, `### Refac
 
 **例（Green）**: `- [ ] T018 [US1] src/domains/orders/api/index.ts の createOrder を実装。サンプル参照。pnpm test:unit ... で PASS 確認`
 
-**E2E タスク実行方法（タスク記述に必ず含めること）**: E2E タスク（Red-2 / Green / Final Phase）の記述には `pnpm test:e2e:red <path>` または `pnpm test:e2e:green <path>` を Bash ツールの `run_in_background: true` で実行し完了通知を待つこと（サーバー起動・プロセス掃除は自動）。1回のみ・再実行禁止。**禁止: `| tail`・`| head`・`| grep` 等のパイプ、`nohup`、`&`**
+**E2E タスク実行方法（タスク記述に必ず含めること）**: E2E タスク（Red-2 / Green / Final Phase）の記述には `pnpm test:e2e:red <path>` または `pnpm test:e2e:green <path>` を Bash ツールの `run_in_background: true` で実行し完了通知を待つこと（サーバー起動・プロセス掃除は自動）。1回のみ・再実行禁止。**禁止: `| tail`・`| head`・`| grep` 等のパイプ、`2>&1`、`nohup`、`&`**
 ### Checklist Format (REQUIRED)
 
 Every task MUST strictly follow this format:

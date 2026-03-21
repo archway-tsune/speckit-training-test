@@ -98,7 +98,7 @@ Task descriptions: **AC/FR number references + file path + test execution comman
 
 **Example (Green)**: `- [ ] T018 [US1] src/domains/orders/api/index.ts createOrder implementation. Reference samples. pnpm test:unit ... to confirm PASS`
 
-**E2E task execution method** (MUST be embedded in E2E task descriptions — Red-2 / Green / Final Phase): Use `pnpm test:e2e:red <path>` or `pnpm test:e2e:green <path>` with Bash tool's `run_in_background: true` and wait for completion notification (server startup and process cleanup are automatic). No `| tail` pipe, no `nohup`, no `&`. Execute once only, no re-runs.
+**E2E task execution method** (MUST be embedded in E2E task descriptions — Red-2 / Green / Final Phase): Use `pnpm test:e2e:red <path>` or `pnpm test:e2e:green <path>` with Bash tool's `run_in_background: true` and wait for completion notification (server startup and process cleanup are automatic). **Prohibited: `| tail`/`| head`/`| grep` pipes, `2>&1`, `nohup`, `&`**. Execute once only, no re-runs.
 ---
 
 ## Phase 1: Setup (Shared Infrastructure)
